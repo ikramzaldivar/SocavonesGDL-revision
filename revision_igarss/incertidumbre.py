@@ -3,6 +3,11 @@
 - Bootstrap por bloques de 4 km (2,000 réplicas) para AUC, PR-AUC y captura en el 10 % y 20 %.
 - Intervalo de Wilson para la captura (cuenta de celdas).
 - Prueba de DeLong entre pares de modelos (supone celdas independientes; el bootstrap por bloques no).
+
+Para qué sirve: con tan pocos socavones, un AUC de 0.87 podría ser 0.80 o 0.92 con otra muestra. Los intervalos
+dicen qué tan seguro es cada número, y DeLong dice si la diferencia entre dos modelos es real o puede ser casualidad.
+Necesita: insumos_celda.parquet (de insumos.py).
+Produce: resultados_incertidumbre.json.
 """
 import importlib.util
 from pathlib import Path
@@ -16,6 +21,7 @@ from scipy import stats
 from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.model_selection import StratifiedGroupKFold
 
+# Mismos modelos y funciones de la fase 4 (src/04_train_predict.py), cargados como módulo "tp"
 REPO = str(Path(__file__).resolve().parents[1])
 sys.path.insert(0, REPO + "/src")
 spec = importlib.util.spec_from_file_location("tp", REPO + "/src/04_train_predict.py")
@@ -25,6 +31,7 @@ spec.loader.exec_module(tp)
 g = gpd.read_parquet(REPO + "/data/processed/grid_250m_features.parquet")
 u = g[g.is_urban_domain == 1].copy().reset_index(drop=True).merge(pd.read_parquet("insumos_celda.parquet"), on="cell_id")
 feats = [c for c in g.columns if c not in tp.NON_FEATURE_COLS and c not in tp.EXCLUDED_BIASED_COLS]
+# Variables sin las de 2026, para la prueba temporal
 pre = [c for c in feats if "2026" not in c]
 y = u.has_sinkhole.to_numpy(int)
 y_pre = u.has_sinkhole_2020_2025.to_numpy(int)
@@ -35,6 +42,8 @@ res = {}
 
 
 # ---------- DeLong rápido (Sun y Xu, 2014) ----------
+# Compara el AUC de dos modelos calificados con las mismas celdas; devuelve la diferencia y su valor p
+# (la explicación paso a paso está en fuentes.py, que tiene las mismas dos funciones)
 def _midrank(x):
     j = np.argsort(x)
     z = x[j]
@@ -69,20 +78,26 @@ def delong(y_true, a, b):
 
 
 def wilson(k, n, z=1.96):
+    # Intervalo del 95 % para una proporción k/n (por ejemplo, 37 de 49 celdas capturadas).
+    # Funciona mejor que el intervalo normal cuando n es chico o la proporción está cerca de 0 o 1
     p = k / n
     c = (p + z * z / (2 * n)) / (1 + z * z / n)
     h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
     return c - h, c + h
 
 
+# Muestras bootstrap: 2,000 ciudades armadas con bloques de 4 km elegidos al azar (con repetición).
+# Se remuestrean bloques y no celdas porque las celdas vecinas se parecen entre sí
 ub = np.unique(grp)
 idx_b = {b: np.flatnonzero(grp == b) for b in ub}
 BOOT = [np.concatenate([idx_b[k] for k in rng.choice(ub, len(ub))]) for _ in range(2000)]
 
 
 def ic(yv, s):
+    # Intervalo del 95 % de cada métrica: el 2.5 % y el 97.5 % de los valores en las 2,000 muestras
     out = {"auc": [], "pr": [], "top10": [], "top20": []}
     for i in BOOT:
+        # Una muestra sin celdas con socavón no se puede calificar
         if yv[i].sum() == 0:
             continue
         out["auc"].append(roc_auc_score(yv[i], s[i]))
@@ -93,6 +108,8 @@ def ic(yv, s):
 
 
 def resumen(nombre, yv, s, clave):
+    # Calcula las métricas, sus intervalos y el de Wilson para la captura en el 20 %, y lo imprime en una línea
+    # tasa base = proporción de celdas con socavón; es lo que daría la PR-AUC de un modelo al azar
     base = yv.mean()
     pt = {"auc": roc_auc_score(yv, s), "pr": average_precision_score(yv, s),
           "top10": tp.capture_at_k(yv, s, 0.10), "top20": tp.capture_at_k(yv, s, 0.20)}
@@ -108,17 +125,20 @@ def resumen(nombre, yv, s, clave):
 
 
 # ---------- Validación temporal 2026 ----------
+# Los tres modelos se entrenan con 2020–2025 y se califican con 2026
 print("== Validación temporal 2026 (tasa base", round(y26.mean(), 4), ") ==")
 X = u[pre].to_numpy("float32")
 p26 = {}
 for nombre, m in tp.build_models().items():
     m.fit(X, y_pre)
     p26[nombre] = m.predict_proba(X)[:, 1]
+# Ensamble (promedio de percentiles de los tres) y línea base (cercanía a la Catedral)
 p26["Ensemble_Rank"] = np.vstack([pd.Series(v).rank(pct=True).to_numpy() for v in p26.values()]).mean(0)
 p26["Cercanía al centro"] = -u.dist_centro_m.to_numpy()
 for k, v in p26.items():
     resumen(k, y26, v, "temporal")
 
+# Pares de modelos que se comparan con DeLong
 print("\nDeLong en 2026 (diferencia de AUC, p):")
 pares = [("RandomForest_Reg", "LogReg_L2"), ("RandomForest_Reg", "LightGBM_Reg"), ("RandomForest_Reg", "Ensemble_Rank"),
          ("LogReg_L2", "LightGBM_Reg"), ("RandomForest_Reg", "Cercanía al centro"), ("Ensemble_Rank", "Cercanía al centro")]
@@ -129,6 +149,7 @@ for a, b in pares:
     print(f"  {a} − {b}: {d:+.3f}, p = {p:.3f}")
 
 # ---------- Validación espacial (partición de la fase 4, semilla 42) ----------
+# Mismo reparto de bloques que la fase 4; cada grupo se predice con un modelo que no lo vio
 print("\n== Validación espacial, bloques de 4 km (semilla 42; tasa base", round(y.mean(), 4), ") ==")
 Xa = u[feats].to_numpy("float32")
 folds = list(StratifiedGroupKFold(5, shuffle=True, random_state=42).split(Xa, y, grp))

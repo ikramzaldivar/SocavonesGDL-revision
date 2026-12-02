@@ -3,6 +3,11 @@
 Centros (coordenadas aproximadas de la plaza principal de cada cabecera dentro del área de estudio):
 Guadalajara (Catedral), Zapopan (Basílica), San Pedro Tlaquepaque (Jardín Hidalgo) y Tonalá (Plaza Cihualpilli).
 Se compara contra el RF completo con el mismo protocolo, y se repite la evaluación por anillos con esta distancia.
+
+Por qué: un socavón en el centro de Zapopan está lejos de la Catedral, pero cerca de "un" centro. Si el modelo solo
+supiera "qué tan céntrica es la celda", esta línea base lo alcanzaría.
+Necesita: insumos_celda.parquet (de insumos.py) y fuentes.py (de ahí toma la prueba de DeLong).
+Produce: resultados/policentro.json.
 """
 import importlib.util
 import json
@@ -17,20 +22,24 @@ from shapely.geometry import Point
 from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.model_selection import StratifiedGroupKFold
 
+# Mismos modelos y funciones de la fase 4 (src/04_train_predict.py), cargados como módulo "tp"
 REPO = str(Path(__file__).resolve().parents[1])
 sys.path.insert(0, REPO + "/src")
 spec = importlib.util.spec_from_file_location("tp", REPO + "/src/04_train_predict.py")
 tp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(tp)
+# Copia y ejecuta las funciones de DeLong que están en fuentes.py, para no repetirlas aquí
 fuente = open(Path(__file__).with_name("fuentes.py"), encoding="utf-8").read()
 exec(fuente[fuente.index("# ---------- DeLong rápido"):fuente.index("g = gpd.read_parquet")])  # _midrank y delong
 
+# Coordenadas (longitud, latitud) de cada centro
 CENTROS = {"Guadalajara": (-103.3475, 20.6767), "Zapopan": (-103.3910, 20.7215),
            "Tlaquepaque": (-103.3128, 20.6405), "Tonalá": (-103.2340, 20.6235)}
 
 g = gpd.read_parquet(REPO + "/data/processed/grid_250m_features.parquet")
 u = g[g.is_urban_domain == 1].copy().reset_index(drop=True).merge(pd.read_parquet("insumos_celda.parquet"), on="cell_id")
 feats = [c for c in g.columns if c not in tp.NON_FEATURE_COLS and c not in tp.EXCLUDED_BIASED_COLS]
+# Distancia de cada celda a los cuatro centros; se queda con la menor y anota cuál centro es
 pts = gpd.GeoSeries([Point(*c) for c in CENTROS.values()], crs=4326).to_crs(u.crs)
 cen = u.geometry.centroid
 dist = np.vstack([cen.distance(p).to_numpy() for p in pts]).T
@@ -41,8 +50,10 @@ y = u.has_sinkhole.to_numpy(int)
 y_pre = u.has_sinkhole_2020_2025.to_numpy(int)
 y26 = u.has_sinkhole_2026.to_numpy(int)
 grp = u.spatial_block_id.to_numpy()
+# Las dos líneas base: un solo centro (Catedral) y varios centros (el más cercano)
 mono = -u.dist_centro_m.to_numpy()
 poli = -u.dist_policentro_m.to_numpy()
+# 2,000 muestras bootstrap con bloques de 4 km elegidos al azar (con repetición)
 rng = np.random.default_rng(42)
 ub = np.unique(grp)
 idx_b = {b: np.flatnonzero(grp == b) for b in ub}
@@ -52,9 +63,11 @@ print("Celdas con socavón por centro más cercano:", u[u.has_sinkhole == 1].cen
 
 
 def rf():
+    # Random Forest nuevo con los hiperparámetros de la fase 4
     return tp.build_models()["RandomForest_Reg"]
 
 
+# RF completo: predicción espacial fuera de pliegue con 10 repartos de bloques...
 X = u[feats].to_numpy("float32")
 oof = []
 for s in range(10):
@@ -64,6 +77,7 @@ for s in range(10):
         m.fit(X[tr], y[tr])
         o[va] = m.predict_proba(X[va])[:, 1]
     oof.append(o)
+# ... y predicción de 2026 entrenada con 2020–2025 sin variables de 2026
 pre = [c for c in feats if "2026" not in c]
 m = rf()
 m.fit(u[pre].to_numpy("float32"), y_pre)
@@ -71,6 +85,8 @@ p26 = m.predict_proba(u[pre].to_numpy("float32"))[:, 1]
 
 
 def boot_dif(yv, a, b, fn=roc_auc_score, estr=None):
+    # Intervalo del 95 % de la diferencia fn(a) − fn(b). Por defecto fn es el AUC; si se da "estr", fn es el AUC por
+    # anillos y recibe también el anillo de cada celda
     v = []
     for i in BOOT:
         if yv[i].sum() == 0:
@@ -85,8 +101,10 @@ def boot_dif(yv, a, b, fn=roc_auc_score, estr=None):
 res = {}
 print("\n== Líneas base contra el RF completo ==")
 for nombre, s in (("Un centro (Catedral)", mono), ("Varios centros (el más cercano)", poli)):
+    # Métricas de la línea base sola
     r = {"esp_auc": roc_auc_score(y, s), "esp_pr": average_precision_score(y, s), "esp_top20": tp.capture_at_k(y, s, 0.2),
          "auc26": roc_auc_score(y26, s), "top20_26": tp.capture_at_k(y26, s, 0.2)}
+    # Ventaja del RF sobre la línea base: espacial (en cada reparto) y en 2026 (con DeLong y bootstrap)
     d_esp = [roc_auc_score(y, o) - r["esp_auc"] for o in oof]
     _, p_esp = delong(y, oof[0], s)
     d26, p26_dl = delong(y26, p26, s)
@@ -103,6 +121,7 @@ anillo = np.digitize(u.dist_policentro_m.to_numpy() / 1000, [3, 6, 10])
 
 
 def auc_est(yv, s, estr):
+    # AUC por anillos: AUC dentro de cada anillo, promediado según el número de parejas (con socavón, sin socavón)
     num = den = 0.0
     for a in np.unique(estr):
         k = estr == a

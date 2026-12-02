@@ -1,4 +1,11 @@
-"""Diferencia pareada (modelo − cercanía al centro) del AUC estratificado por anillo, con bootstrap por bloques."""
+"""Diferencia pareada (modelo − cercanía al centro) del AUC estratificado por anillo, con bootstrap por bloques.
+
+Complemento de anillos.py: allá se calcula el AUC por anillos de cada modelo por separado; aquí se calcula la
+diferencia entre el modelo y la cercanía al centro dentro de cada muestra bootstrap, para saber si la ventaja del
+modelo es significativa (si el intervalo no incluye el cero).
+Necesita: insumos_celda.parquet (de insumos.py).
+Produce: resultados/anillos_dif.json.
+"""
 
 import importlib.util
 import json
@@ -11,12 +18,14 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import StratifiedGroupKFold
 
+# Mismos modelos y funciones de la fase 4 (src/04_train_predict.py), cargados como módulo "tp"
 REPO = str(Path(__file__).resolve().parents[1])
 sys.path.insert(0, REPO + "/src")
 spec = importlib.util.spec_from_file_location("tp", REPO + "/src/04_train_predict.py")
 tp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(tp)
 
+# Misma preparación que anillos.py (datos, anillos de 0–3, 3–6, 6–10 y más de 10 km, y funciones)
 g = gpd.read_parquet(REPO + "/data/processed/grid_250m_features.parquet")
 u = g[g.is_urban_domain == 1].copy().reset_index(drop=True).merge(pd.read_parquet("insumos_celda.parquet"), on="cell_id")
 feats = [c for c in g.columns if c not in tp.NON_FEATURE_COLS and c not in tp.EXCLUDED_BIASED_COLS]
@@ -92,12 +101,16 @@ def ic(fn):
 
 
 import json
+# Puntajes que se comparan con la cercanía al centro: RF completo y solo satélite en 2026, y RF completo en la
+# validación espacial con el reparto de la fase 4 (semilla 42)
 p_rf = temporal(feats)
 p_sat = temporal(S2 + DEM)
 o_rf = oof_espacial(feats, seeds=[42])[0]
 out = {}
 for nombre, yv, s in (("2026, RF completo", y26, p_rf), ("2026, solo satélite", y26, p_sat), ("espacial (semilla 42), RF completo", y, o_rf)):
+    # Diferencia con todos los datos
     d0 = auc_estratificado(yv, s, anillo) - auc_estratificado(yv, centro, anillo)
+    # La misma diferencia en cada muestra bootstrap; se saltan las muestras en que no se puede calcular
     v = []
     for i in BOOT:
         try:
