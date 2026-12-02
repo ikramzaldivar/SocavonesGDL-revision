@@ -283,3 +283,14 @@ El top 9 corregido queda así: NDVI 2026, NDVI 2020, **presión del drenaje (sub
 - El hallazgo principal no cambia: el uso de suelo es el primer factor, y el desempeño es el mismo.
 - Lo que sí cambia es la lectura de las variables. Lo que pesa es el **nivel de vegetación** (NDVI), no tanto su **pérdida** (ΔNDVI), que en parte era un artefacto del error. La presión del drenaje sube.
 - Que el satélite aporte poco **no** se debía a usar solo imágenes de 2020: las imágenes recientes no agregan información.
+
+### Respuesta a una revisión externa (2 de diciembre; `shap_temporal.py`)
+
+- **TreeSHAP sin fuga temporal.** LightGBM entrenado solo con socavones de 2020–2025 y sin las 8 variables de 2026:
+  uso de suelo 52.9 %, inundación y topografía 30.8 %, drenaje 16.3 % (con las variables de Carlos); con Sentinel-2
+  corregido, 46.3 / 41.9 / 11.8. Top 3 en ambos: NDBI 2020, presión del drenaje y TPI p10. El uso de suelo sigue primero,
+  pero el 62.8 % depende en parte de las imágenes de 2026.
+- **PR-AUC 2026** (prevalencia 0.39 %): RF 0.041 [0.012, 0.091] contra centro 0.020 [0.011, 0.032]; diferencia con IC
+  [−0.015, 0.069], no significativa. En los bloques espaciales la línea base tiene mejor PR-AUC (0.038 contra 0.027).
+- **Conteo de celdas:** 115 con socavón = 66 (2020–2025) + 53 (2026) − 4 en ambos periodos; 49 celdas nuevas en 2026.
+  Prevalencia total 0.84 %.

@@ -1,0 +1,64 @@
+{
+ "shap_temporal_Carlos": {
+  "pilares": {
+   "Inundaciones y topografía": 30.8,
+   "Presión sobre el drenaje": 16.3,
+   "Uso de suelo y densificación": 52.9
+  },
+  "top9": [
+   "ndbi_2020_mean",
+   "presion_drenaje_mean",
+   "tpi_local_p10",
+   "espacios_verdes_n",
+   "dem_elevation_mean",
+   "slope_deg_mean",
+   "densidad_pob_2020_mean",
+   "cus_intensidad_max",
+   "riesgo_inundacion_mean"
+  ]
+ },
+ "shap_temporal_Corregido": {
+  "pilares": {
+   "Inundaciones y topografía": 41.9,
+   "Presión sobre el drenaje": 11.8,
+   "Uso de suelo y densificación": 46.3
+  },
+  "top9": [
+   "ndbi_2020_mean",
+   "presion_drenaje_mean",
+   "tpi_local_p10",
+   "slope_deg_mean",
+   "riesgo_inundacion_mean",
+   "densidad_pob_2020_mean",
+   "dem_elevation_mean",
+   "cus_intensidad_max",
+   "espacios_verdes_n"
+  ]
+ },
+ "pr_auc_2026": {
+  "rf": 0.04128717272615545,
+  "centro": 0.02003533972134964,
+  "ic_rf": [
+   0.012498813592331187,
+   0.09066608252003858
+  ],
+  "ic_centro": [
+   0.010607238299811401,
+   0.03239358263470378
+  ],
+  "dif": 0.019860206557994742,
+  "ic_dif": [
+   -0.015074268969982521,
+   0.0689310670188987
+  ],
+  "prevalencia": 0.0038717218204397694
+ },
+ "celdas": {
+  "total": 115,
+  "2020_2025": 66,
+  "2026": 53,
+  "en_ambos": 4,
+  "nuevas_2026": 49,
+  "prevalencia_total": 0.008400905836803273
+ }
+}
