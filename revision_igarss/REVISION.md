@@ -201,3 +201,35 @@ IGARSS 2027 no publica un formulario de revisión. La convocatoria pide trabajos
 
 - 18 registros tienen su nota candidata, 9 hay que buscarlos a mano y 3 son reportes ciudadanos.
 - En la mejor nota encontrada, la fecha difiere de 0 a 12 días (mediana de 1 día) respecto a la fecha de la base. Hay que revisar si la base usa la fecha del evento o la de publicación.
+
+### Evaluación dentro de anillos de distancia a la Catedral (2 de diciembre)
+
+Script: `anillos.py` y `anillos_dif.py`. Anillos de 0–3, 3–6, 6–10 y más de 10 km. El AUC estratificado solo compara celdas del mismo anillo.
+
+| Modelo | AUC estratificado espacial | AUC estratificado 2026 [IC 95 %] |
+|---|---|---|
+| RF completo | 0.712 (0.707–0.722) | 0.801 [0.721–0.863] |
+| Solo satélite (Sentinel-2 + DEM) | 0.676 | 0.754 [0.676–0.815] |
+| Cercanía al centro | 0.671 | 0.702 [0.581–0.803] |
+
+Diferencia pareada, modelo menos centro:
+
+- RF completo en 2026: **+0.099 [+0.022, +0.188]**.
+- Solo satélite en 2026: +0.052 [−0.023, +0.135], no significativa.
+- Prueba espacial: +0.028 [−0.062, +0.122], no significativa.
+
+Por anillo, en 2026 (captura en el 20 % con más riesgo dentro del anillo; el azar da 20 %):
+
+| Anillo | Celdas con socavón en 2026 | RF completo | Cercanía al centro |
+|---|---|---|---|
+| 0–3 km | 13 | 31 % (AUC 0.61) | 23 % |
+| 3–6 km | 16 | 44 % (AUC 0.73) | 25 % |
+| 6–10 km | 15 | 40 % (AUC 0.69) | 27 % |
+| > 10 km | 9 | 100 % (AUC 0.89) | 67 % |
+
+Lectura:
+
+- **El modelo sí sabe algo además de "cerca del centro" al anticipar 2026.** Entre celdas igual de céntricas, distingue mejor que la distancia (+0.10, significativo).
+- **En la prueba espacial esa ventaja no se distingue del ruido.**
+- **Dentro del centro histórico (0–3 km) el modelo distingue poco** (AUC 0.61). Ahí faltan variables de la red: edad, material y estado.
+- **Cada anillo tiene solo 9 a 16 celdas de 2026**, así que las cifras por anillo son ruidosas.
