@@ -233,3 +233,15 @@ Lectura:
 - **En la prueba espacial esa ventaja no se distingue del ruido.**
 - **Dentro del centro histórico (0–3 km) el modelo distingue poco** (AUC 0.61). Ahí faltan variables de la red: edad, material y estado.
 - **Cada anillo tiene solo 9 a 16 celdas de 2026**, así que las cifras por anillo son ruidosas.
+
+### Línea base de varios centros (2 de diciembre)
+
+Script: `policentro.py`. Usa la distancia al centro histórico más cercano: Guadalajara (Catedral), Zapopan (Basílica), Tlaquepaque (Jardín Hidalgo) y Tonalá (Plaza Cihualpilli).
+
+- **Es una línea base más débil que la del centro único:** AUC espacial 0.729 contra 0.801, y AUC 2026 0.785 (top 20 % 58.5 %) contra 0.831.
+- **Los socavones se concentran alrededor del centro de Guadalajara, no del de cada municipio:** 61 de las 115 celdas con socavón tienen a Guadalajara como centro más cercano.
+- **Frente a esta línea base, el RF le gana en las dos pruebas:**
+  - Espacial: +0.079, p < 0.001.
+  - 2026: +0.086, IC [+0.028, +0.157].
+  - Dentro de anillos medidos con esta distancia, en 2026: 0.798 contra 0.539.
+- **Conclusión:** la distancia a la Catedral es la línea base más exigente, y es la que conviene reportar. Al revisor le podemos decir que probamos la alternativa de varios centros y que resultó más débil.
