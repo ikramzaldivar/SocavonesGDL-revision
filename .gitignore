@@ -68,3 +68,7 @@ __pycache__/
 
 #build
 web/.cloudflare/output
+
+# Insumos crudos de la revisión (se descargan, ver revision_igarss/README.md)
+revision_igarss/*.tif
+revision_igarss/osm_calles.json

@@ -1,0 +1,51 @@
+{
+ "congelado_utc": "2026-12-02T06:05:57+00:00",
+ "sha256_csv": "3007977afa421e3404074cf475e5779255a3fdc6b5827e84bf41deea2efd2407",
+ "entrenamiento": {
+  "socavones": 129,
+  "celdas_positivas": 115,
+  "ultima_fecha": "2026-11-25",
+  "variables": [
+   "ndvi_2020_mean",
+   "ndvi_2026_mean",
+   "delta_ndvi_2020_2026_mean",
+   "delta_ndvi_2020_2026_p10",
+   "ndbi_2020_mean",
+   "ndbi_2026_mean",
+   "delta_ndbi_2020_2026_mean",
+   "delta_ndbi_2020_2026_p90",
+   "mndwi_wet_2026_mean",
+   "mndwi_wet_2026_p90",
+   "dem_elevation_mean",
+   "slope_deg_mean",
+   "slope_deg_p90",
+   "tpi_local_mean",
+   "tpi_local_p10",
+   "presion_drenaje_mean",
+   "presion_drenaje_max",
+   "presion_drenaje_high",
+   "riesgo_inundacion_mean",
+   "riesgo_inundacion_max",
+   "riesgo_inundacion_high",
+   "densidad_pob_2020_mean",
+   "densidad_pob_2020_max",
+   "dinamica_consolidacion",
+   "dinamica_crecimiento",
+   "dinamica_disminucion",
+   "licencias_urb_500m",
+   "licencias_urb_2018_2025_500m",
+   "cus_intensidad_max",
+   "has_cus_incremento",
+   "has_rtd_densificacion",
+   "espacios_verdes_n"
+  ],
+  "commit_repo": "10c7928",
+  "sklearn": "1.5.2"
+ },
+ "prueba": {
+  "principal": "socavones con fecha desde el 2026-12-02, ubicados con el mismo procedimiento (prensa + plataforma)",
+  "secundaria": "socavones del 2026-11-26 al 2026-12-01 (posteriores a los datos, pero anteriores al congelado)",
+  "metricas": "captura en el 10 % y 20 % de celdas de mayor riesgo, ROC-AUC, y lo mismo para los dos modelos simples",
+  "regla": "no se reentrena ni se cambia nada de este archivo; si cambia el SHA-256, la prueba no vale"
+ }
+}

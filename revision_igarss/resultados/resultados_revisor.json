@@ -1,0 +1,230 @@
+{
+ "Random Forest, 32 variables (Carlos)": {
+  "espacial": {
+   "auc": 0.7966464020089556,
+   "top10": 0.3739130434782609,
+   "top20": 0.5652173913043478
+  },
+  "temporal": {
+   "auc": 0.8707555471919501,
+   "top10": 0.5094339622641509,
+   "top20": 0.7547169811320755,
+   "top20_nuevas": 0.7346938775510204
+  }
+ },
+ "Cercanía al centro (Catedral)": {
+  "espacial": {
+   "auc": 0.8006655947111165,
+   "top10": 0.43478260869565216,
+   "top20": 0.5739130434782609
+  },
+  "temporal": {
+   "auc": 0.8314215423103106,
+   "top10": 0.49056603773584906,
+   "top20": 0.6226415094339622,
+   "top20_nuevas": 0.6326530612244898
+  }
+ },
+ "Km de calles en la celda": {
+  "espacial": {
+   "auc": 0.7096194130723059,
+   "top10": 0.12173913043478261,
+   "top20": 0.3565217391304348
+  },
+  "temporal": {
+   "auc": 0.7448153334403383,
+   "top10": 0.18867924528301888,
+   "top20": 0.4339622641509434,
+   "top20_nuevas": 0.42857142857142855
+  }
+ },
+ "Km de vías principales": {
+  "espacial": {
+   "auc": 0.6631459760027162,
+   "top10": 0.28695652173913044,
+   "top20": 0.4782608695652174
+  },
+  "temporal": {
+   "auc": 0.6686690890373428,
+   "top10": 0.24528301886792453,
+   "top20": 0.4716981132075472,
+   "top20_nuevas": 0.4489795918367347
+  }
+ },
+ "Cercanía a vía principal": {
+  "espacial": {
+   "auc": 0.7151056047046463,
+   "top10": 0.24347826086956523,
+   "top20": 0.4782608695652174
+  },
+  "temporal": {
+   "auc": 0.7332076025171992,
+   "top10": 0.18867924528301888,
+   "top20": 0.4716981132075472,
+   "top20_nuevas": 0.46938775510204084
+  }
+ },
+ "Densidad de población": {
+  "espacial": {
+   "auc": 0.6745110537408472,
+   "top10": 0.12173913043478261,
+   "top20": 0.26956521739130435
+  },
+  "temporal": {
+   "auc": 0.6794424580881906,
+   "top10": 0.07547169811320754,
+   "top20": 0.2641509433962264,
+   "top20_nuevas": 0.2857142857142857
+  }
+ },
+ "Densidad de socavones previos (KDE 500 m)": {
+  "espacial": {
+   "auc": 0.7429600066623532,
+   "top10": 0.2608695652173913,
+   "top20": 0.46956521739130436
+  },
+  "temporal": {
+   "auc": 0.8023039733889759,
+   "top10": 0.39622641509433965,
+   "top20": 0.5660377358490566,
+   "top20_nuevas": 0.5510204081632653
+  }
+ },
+ "Densidad de socavones previos (KDE 1000 m)": {
+  "espacial": {
+   "auc": 0.757964394846926,
+   "top10": 0.33043478260869563,
+   "top20": 0.5565217391304348
+  },
+  "temporal": {
+   "auc": 0.8240326660283267,
+   "top10": 0.4339622641509434,
+   "top20": 0.660377358490566,
+   "top20_nuevas": 0.6530612244897959
+  }
+ },
+ "Densidad de socavones previos (KDE 2000 m)": {
+  "espacial": {
+   "auc": 0.7830622481598453,
+   "top10": 0.3826086956521739,
+   "top20": 0.591304347826087
+  },
+  "temporal": {
+   "auc": 0.843380729146488,
+   "top10": 0.49056603773584906,
+   "top20": 0.7358490566037735,
+   "top20_nuevas": 0.7346938775510204
+  }
+ },
+ "RF solo con centro + calles + población": {
+  "espacial": {
+   "auc": 0.7979394750834395,
+   "top10": 0.26956521739130435,
+   "top20": 0.5478260869565217
+  },
+  "temporal": {
+   "auc": 0.8393493637817764,
+   "top10": 0.4528301886792453,
+   "top20": 0.6226415094339622,
+   "top20_nuevas": 0.6122448979591837
+  }
+ },
+ "dif_auc_2026_vs_centro": [
+  0.040791178563613535,
+  0.009943351593589108,
+  0.0850062113563878
+ ],
+ "dif_auc_2026_vs_RF simple": [
+  0.03128722258654463,
+  0.0038007447388419386,
+  0.06269914713087231
+ ],
+ "dif_auc_2026_vs_KDE 1 km": [
+  0.04864461297886082,
+  -0.004209650670790569,
+  0.10675571211800272
+ ],
+ "shap_original": {
+  "Uso de suelo y densificación": 62.8,
+  "Inundaciones y topografía": 30.6,
+  "Presión sobre el drenaje": 6.6
+ },
+ "RF 32 variables + 3 de calles": {
+  "espacial": {
+   "auc": 0.8049583282618306,
+   "top10": 0.3217391304347826,
+   "top20": 0.6
+  },
+  "temporal": {
+   "auc": 0.8742618042141501,
+   "top10": 0.5660377358490566,
+   "top20": 0.7358490566037735,
+   "top20_nuevas": 0.7142857142857143
+  }
+ },
+ "shap_con_calles": {
+  "Uso de suelo y densificación": 49.1,
+  "Calles (control de sesgo)": 26.9,
+  "Inundaciones y topografía": 21.2,
+  "Presión sobre el drenaje": 2.7
+ },
+ "top9_con_calles": [
+  "calles_km",
+  "ndvi_2026_mean",
+  "delta_ndvi_2020_2026_p10",
+  "tpi_local_p10",
+  "cus_intensidad_max",
+  "dist_via_principal_m",
+  "densidad_pob_2020_mean",
+  "slope_deg_mean",
+  "vias_principales_km"
+ ],
+ "RF 32 variables con FABDEM": {
+  "espacial": {
+   "auc": 0.8036175296762993,
+   "top10": 0.41739130434782606,
+   "top20": 0.591304347826087
+  },
+  "temporal": {
+   "auc": 0.8636683141739125,
+   "top10": 0.5283018867924528,
+   "top20": 0.7358490566037735,
+   "top20_nuevas": 0.7142857142857143
+  }
+ },
+ "shap_fabdem": {
+  "Uso de suelo y densificación": 63.5,
+  "Inundaciones y topografía": 30.1,
+  "Presión sobre el drenaje": 6.4
+ },
+ "shap_fabdem_calles": {
+  "Uso de suelo y densificación": 49.5,
+  "Calles (control de sesgo)": 28.2,
+  "Inundaciones y topografía": 20.0,
+  "Presión sobre el drenaje": 2.4
+ },
+ "top9_fabdem_calles": [
+  "calles_km",
+  "ndvi_2026_mean",
+  "delta_ndvi_2020_2026_p10",
+  "fab_tpi_local_p10",
+  "cus_intensidad_max",
+  "dist_via_principal_m",
+  "densidad_pob_2020_mean",
+  "fab_slope_deg_mean",
+  "presion_drenaje_mean"
+ ],
+ "RF FABDEM + calles": {
+  "espacial": {
+   "auc": 0.806969205834684,
+   "top10": 0.3565217391304348,
+   "top20": 0.6173913043478261
+  },
+  "temporal": {
+   "auc": 0.8698353968684448,
+   "top10": 0.5849056603773585,
+   "top20": 0.7169811320754716,
+   "top20_nuevas": 0.6938775510204082
+  }
+ }
+}
