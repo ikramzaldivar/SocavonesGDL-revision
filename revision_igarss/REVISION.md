@@ -143,3 +143,61 @@ Está en `Entrega_final/prediccion_congelada/` y la explica su `LEEME.md`. El mo
 - Hora del congelado: 2026-12-02 06:05 UTC.
 - Incluye el RF, el ensamble y los dos modelos simples, para compararlos con los socavones nuevos.
 - Falta registrar la fecha fuera de esta computadora: un commit con etiqueta en GitHub o un correo con la huella.
+
+## Revisión tipo IGARSS, segunda parte (2 de diciembre)
+
+### Punto 3: aporte por fuente de datos
+
+Script: `fuentes.py`. Usa el RF de la fase 4, AUC espacial promedio de 10 particiones, la prueba de 2026 sin variables de 2026 y la diferencia de AUC 2026 contra la cercanía al centro (bootstrap por bloques y DeLong). Cada modelo indica cuántas variables usa en total y cuántas en la prueba de 2026.
+
+| Fuente (variables total / en 2026) | AUC espacial | AUC 2026 | Top-20 % 2026 | Diferencia contra centro en 2026 [IC 95 %], p |
+|---|---|---|---|---|
+| Sentinel-2 (10 / 2) | 0.774 | 0.799 | 54.7 % | −0.031 [−0.081, +0.028], p = 0.20 |
+| DEM (5 / 5) | 0.643 | 0.738 | 45.3 % | −0.094 [−0.150, −0.039], p < 0.001 |
+| Imeplan (17 / 17) | 0.795 | 0.842 | 64.2 % | +0.012 [−0.027, +0.060], p = 0.54 |
+| Sentinel-2 + DEM (15 / 7) | 0.778 | 0.840 | 69.8 % | +0.010 [−0.024, +0.053], p = 0.60 |
+| Sentinel-2 + Imeplan (27 / 19) | 0.808 | 0.859 | 73.6 % | +0.029 [−0.004, +0.074], p = 0.10 |
+| DEM + Imeplan (22 / 22) | 0.797 | 0.863 | 64.2 % | +0.032 [−0.006, +0.083], p = 0.07 |
+| **Las tres (32 / 24)** | 0.808 | **0.871** | 75.5 % | **+0.041 [+0.010, +0.085], p = 0.009** |
+| Las tres + centro (33 / 25) | 0.813 | 0.872 | 75.5 % | +0.042 [+0.014, +0.083], p = 0.004 |
+| Línea base: cercanía al centro | 0.801 | 0.831 | 62.3 % | — |
+
+Lectura:
+
+- **Ninguna fuente sola supera a la cercanía al centro.** La observación de la Tierra sola (Sentinel-2 + DEM) da 0.778 en la prueba espacial y 0.840 en 2026, sin diferencia significativa.
+- **Solo la fusión de las tres fuentes supera a la centralidad en 2026.**
+- **Sentinel-2 y el DEM agregan algo a las capas del Imeplan:** el AUC 2026 sube de 0.842 a 0.859–0.871.
+- **Limitación importante:** en la prueba temporal, Sentinel-2 aporta solo 2 variables (NDVI y NDBI de 2020).
+
+### Punto 2: literatura (OpenAlex, 11 consultas; `literatura.py`)
+
+- **Trabajos muy parecidos que ya existen:**
+  - Shenzhen, 2026 (Applied Sciences, doi:10.3390/app16157541): 1,687 colapsos urbanos, LightGBM, validación espacial y temporal y SHAP agrupado, con AUC de 0.905 y 0.884.
+  - Hangzhou, 2025 (Geomatics, Natural Hazards and Risk, doi:10.1080/19475705.2025.2491473): XGBoost con SHAP en mapas.
+  - Palermo, 2025, y Roma, 2022: socavones antrópicos con aprendizaje automático.
+  - Zhejiang, 2024 (ISPRS IJGI, doi:10.3390/ijgi13040133): inventario de colapsos construido a partir de noticias.
+- **No encontramos** estudios de socavones con percepción remota en Guadalajara ni en el resto de México. Lo que hay en México es InSAR de subsidencia (Ciudad de México y el centro del país; Ciudad Guzmán, Jalisco). Tampoco salieron artículos de IGARSS sobre socavones entre los primeros 50 resultados de conferencias.
+- **Lo que sí es nuestro:**
+  1. La región: el primer caso en México y América Latina que encontramos.
+  2. El inventario de prensa y reportes ciudadanos en un lugar sin datos oficiales.
+  3. La comparación contra la centralidad urbana y el análisis del sesgo por número de variables, que los trabajos anteriores no reportan.
+  4. La predicción congelada para una prueba hacia adelante.
+
+### Punto 1: criterios
+
+IGARSS 2027 no publica un formulario de revisión. La convocatoria pide trabajos "originales, innovadores y reproducibles", y los artículos completos pasan revisión por pares. Usamos los criterios estándar de IEEE.
+
+| Criterio | Calificación (1–5) | Evidencia |
+|---|---|---|
+| Relevancia para CCT.29 | 5 | La sesión pide dinámica urbana y de infraestructura, riesgos y "limited ground observations" en América Latina |
+| Originalidad | 3 | El método ya existe (Shenzhen, Hangzhou, Konya); lo nuevo es la región, el inventario, la línea base de centralidad y la predicción congelada |
+| Calidad técnica | 3 | Validación espacial y temporal, IC, DeLong, robustez por factor y FABDEM; pero n = 129, solo 53 celdas de prueba y sesgo de prensa |
+| Aporte de percepción remota | 2–3 | La observación de la Tierra sola no supera a la centralidad; solo agrega en fusión con el Imeplan |
+| Claridad y reproducibilidad | 4 | Código, datos y predicción congelada abiertos; falta condensarlo a 4 páginas |
+
+### Punto 4: auditoría de etiquetas
+
+`resultados/auditoria_30_socavones.xlsx` contiene 30 socavones al azar (semilla 42), con su nota candidata y columnas para revisar si es un socavón, si la ubicación está a menos de 250 m, si hay duplicado y si la causa coincide.
+
+- 18 registros tienen su nota candidata, 9 hay que buscarlos a mano y 3 son reportes ciudadanos.
+- En la mejor nota encontrada, la fecha difiere de 0 a 12 días (mediana de 1 día) respecto a la fecha de la base. Hay que revisar si la base usa la fecha del evento o la de publicación.

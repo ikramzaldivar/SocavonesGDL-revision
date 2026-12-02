@@ -1,0 +1,1100 @@
+{
+ "susceptibilidad_ml": {
+  "consulta": "sinkhole susceptibility machine learning",
+  "total": 1068,
+  "url": "https://api.openalex.org/works?search=sinkhole+susceptibility+machine+learning&per-page=15&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cprimary_location%2Ccited_by_count",
+  "top": [
+   {
+    "año": 2019,
+    "titulo": "Sinkhole susceptibility mapping: A comparison between Bayes‐based machine learning algorithms",
+    "fuente": "Land Degradation and Development",
+    "doi": "https://doi.org/10.1002/ldr.3255",
+    "citas": 98
+   },
+   {
+    "año": 2025,
+    "titulo": "Sinkhole susceptibility analysis using machine learning for west central Florida",
+    "fuente": "Applied Computing and Geosciences",
+    "doi": "https://doi.org/10.1016/j.acags.2025.100262",
+    "citas": 9
+   },
+   {
+    "año": 2026,
+    "titulo": "Spatially Validated Machine Learning for Sinkhole Susceptibility Mapping in Abandoned Coalfields",
+    "fuente": "Zenodo (CERN European Organization for Nuclear Research)",
+    "doi": "https://doi.org/10.5281/zenodo.24301226",
+    "citas": 0
+   },
+   {
+    "año": 2027,
+    "titulo": "Mapping natural sinkhole susceptibility in Italy: integrating a national inventory with machine learning",
+    "fuente": "Rendiconti online della Società Geologica Italiana",
+    "doi": "https://doi.org/10.3301/rol.2026.47",
+    "citas": 0
+   },
+   {
+    "año": 2025,
+    "titulo": "Anthropogenic sinkholes’ susceptibility assessment in Palermo, Italy, using a machine learning algorithm",
+    "fuente": "Rendiconti online della Società Geologica Italiana",
+    "doi": "https://doi.org/10.3301/rol.2025.26",
+    "citas": 0
+   },
+   {
+    "año": 2025,
+    "titulo": "Explainable Sinkhole Susceptibility Mapping Using Machine-Learning-Based SHAP: Quantifying and Comparing the Effects of Contributing Factors in Konya, Türkiye",
+    "fuente": "Applied Sciences",
+    "doi": "https://doi.org/10.3390/app15063139",
+    "citas": 36
+   },
+   {
+    "año": 2025,
+    "titulo": "Sinkhole susceptibility mapping in Greene county, Missouri through machine learning algorithms",
+    "fuente": "Geodata and AI.",
+    "doi": "https://doi.org/10.1016/j.geoai.2025.100035",
+    "citas": 3
+   },
+   {
+    "año": 2022,
+    "titulo": "Comparison of two machine learning algorithms for anthropogenic sinkhole susceptibility assessment in the city of Naples (Italy).",
+    "fuente": "CRC Press eBooks",
+    "doi": "https://doi.org/10.1201/9781003308867-88",
+    "citas": 8
+   },
+   {
+    "año": 2026,
+    "titulo": "Comparative Analysis of Sinkhole Susceptibility Models Using Ensemble Machine Learning and Local Interpretable Model‐Agnostic Explanations (LIME)",
+    "fuente": "Transactions in GIS",
+    "doi": "https://doi.org/10.1111/tgis.70210",
+    "citas": 4
+   },
+   {
+    "año": 2027,
+    "titulo": "Sinkhole susceptibility and genesis at the southwestern slope of the Mount Sirino (Basilicata, Southern Italy): insights from field survey and machine learning modeling",
+    "fuente": "Rendiconti online della Società Geologica Italiana",
+    "doi": "https://doi.org/10.3301/rol.2026.39",
+    "citas": 0
+   },
+   {
+    "año": 2025,
+    "titulo": "Machine Learning Enabled Assessment of Sinkhole Collapse Susceptibility within the Silver Springs Recharge Basin",
+    "fuente": "Geo-EnvironMeet",
+    "doi": "https://doi.org/10.1061/9780784485682.007",
+    "citas": 0
+   },
+   {
+    "año": 2026,
+    "titulo": "Sinkhole risk to life and property in the Karapınar Basin, Türkiye: validated machine learning susceptibility and population building exposure",
+    "fuente": "Zenodo (CERN European Organization for Nuclear Research)",
+    "doi": "https://doi.org/10.5281/zenodo.24397048",
+    "citas": 0
+   },
+   {
+    "año": 2022,
+    "titulo": "Machine learning for sinkhole risk mapping in Guidonia-Bagni di Tivoli plain (Rome), Italy",
+    "fuente": "Geocarto International",
+    "doi": "https://doi.org/10.1080/10106049.2022.2113455",
+    "citas": 39
+   },
+   {
+    "año": 2025,
+    "titulo": "Advancing Sinkhole Susceptibility Mapping in Urbanised Karst Landscapes",
+    "fuente": "Revue internationale de géomatique",
+    "doi": "https://doi.org/10.32604/rig.2025.070997",
+    "citas": 2
+   },
+   {
+    "año": 2021,
+    "titulo": "Spatial modeling of susceptibility to subsidence using machine learning techniques",
+    "fuente": "Stochastic Environmental Research and Risk Assessment",
+    "doi": "https://doi.org/10.1007/s00477-020-01967-x",
+    "citas": 33
+   }
+  ]
+ },
+ "urbano_colapso": {
+  "consulta": "urban ground collapse susceptibility",
+  "total": 24541,
+  "url": "https://api.openalex.org/works?search=urban+ground+collapse+susceptibility&per-page=15&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cprimary_location%2Ccited_by_count",
+  "top": [
+   {
+    "año": 2024,
+    "titulo": "GIS analysis of urban ground collapse susceptibility: a case study of eastern Hangzhou, China",
+    "fuente": "Frontiers in Earth Science",
+    "doi": "https://doi.org/10.3389/feart.2023.1338877",
+    "citas": 11
+   },
+   {
+    "año": 2013,
+    "titulo": "Karst collapse susceptibility mapping considering peak ground acceleration in a rapidly growing urban area",
+    "fuente": "Engineering Geology",
+    "doi": "https://doi.org/10.1016/j.enggeo.2013.02.009",
+    "citas": 191
+   },
+   {
+    "año": 2026,
+    "titulo": "Explainable Susceptibility Modelling of Urban Ground Collapse Considering Dynamic Rainfall and Background Controls: A Case Study in Shenzhen, China",
+    "fuente": "Applied Sciences",
+    "doi": "https://doi.org/10.3390/app16157541",
+    "citas": 0
+   },
+   {
+    "año": 2024,
+    "titulo": "Small-scale, large impact: utilizing machine learning to assess susceptibility to urban geological disasters—a case study of urban road collapses in Hangzhou",
+    "fuente": "Bulletin of Engineering Geology and the Environment",
+    "doi": "https://doi.org/10.1007/s10064-024-03931-3",
+    "citas": 12
+   },
+   {
+    "año": 2009,
+    "titulo": "3D geological modelling at urban scale and mapping of ground movement susceptibility from gypsum dissolution: The Paris example (France)",
+    "fuente": "Engineering Geology",
+    "doi": "https://doi.org/10.1016/j.enggeo.2008.12.010",
+    "citas": 87
+   },
+   {
+    "año": 2024,
+    "titulo": "An LLM-Based Inventory Construction Framework of Urban Ground Collapse Events with Spatiotemporal Locations",
+    "fuente": "ISPRS International Journal of Geo-Information",
+    "doi": "https://doi.org/10.3390/ijgi13040133",
+    "citas": 28
+   },
+   {
+    "año": 2025,
+    "titulo": "Geospatial SHAP interpretability for urban road collapse susceptibility assessment: a case study in Hangzhou, China",
+    "fuente": "Geomatics Natural Hazards and Risk",
+    "doi": "https://doi.org/10.1080/19475705.2025.2491473",
+    "citas": 15
+   },
+   {
+    "año": 2024,
+    "titulo": "Advanced susceptibility analysis of ground deformation disasters using large language models and machine learning: A Hangzhou City case study",
+    "fuente": "PLoS ONE",
+    "doi": "https://doi.org/10.1371/journal.pone.0310724",
+    "citas": 12
+   },
+   {
+    "año": 2024,
+    "titulo": "Application of Ground Penetrating Radar in Warning of Urban Street Tree Collapse: A Review",
+    "fuente": "Salud Ciencia y Tecnología - Serie de Conferencias",
+    "doi": "https://doi.org/10.56294/sctconf2024945",
+    "citas": 2
+   },
+   {
+    "año": 2026,
+    "titulo": "Evolution Mechanisms and Prevention Strategies for Urban Ground Collapse Hazards under Climate Change",
+    "fuente": "Journal of Earth Science",
+    "doi": "https://doi.org/10.1007/s12583-026-2062-3",
+    "citas": 0
+   },
+   {
+    "año": 2022,
+    "titulo": "Genesis Analysis of Ground Collapse in Wuhan Based on 3D Geological Model",
+    "fuente": "Frontiers in Earth Science",
+    "doi": "https://doi.org/10.3389/feart.2022.934452",
+    "citas": 15
+   },
+   {
+    "año": 2025,
+    "titulo": "Ground Settlement Susceptibility Assessment in Urban Areas Using PSInSAR and Ensemble Learning: An Integrated Geospatial Approach",
+    "fuente": "Buildings",
+    "doi": "https://doi.org/10.3390/buildings15234364",
+    "citas": 5
+   },
+   {
+    "año": 2020,
+    "titulo": "Pre- and Postcollapse Ground Deformation Revealed by SAR Interferometry: A Case Study of Foshan (China) Ground Collapse",
+    "fuente": "Journal of Sensors",
+    "doi": "https://doi.org/10.1155/2020/8899054",
+    "citas": 11
+   },
+   {
+    "año": 2020,
+    "titulo": "Logistic Regression and GIS based Urban Ground Sink Susceptibility Assessment Considering Soil Particle Loss",
+    "fuente": "Tunnel and Underground Space",
+    "doi": "https://doi.org/10.7474/tus.2020.30.2.149",
+    "citas": 1
+   },
+   {
+    "año": 2024,
+    "titulo": "Susceptibility assessment of multi-hazards using random forest—back propagation neural network coupling model: a Hangzhou city case study",
+    "fuente": "Scientific Reports",
+    "doi": "https://doi.org/10.1038/s41598-024-71053-7",
+    "citas": 15
+   }
+  ]
+ },
+ "urbano_sinkhole_rs": {
+  "consulta": "urban sinkhole remote sensing",
+  "total": 3708,
+  "url": "https://api.openalex.org/works?search=urban+sinkhole+remote+sensing&per-page=15&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cprimary_location%2Ccited_by_count",
+  "top": [
+   {
+    "año": 2012,
+    "titulo": "Integration of remote sensing and electrical resistivity methods in sinkhole investigation in Saudi Arabia",
+    "fuente": "Journal of Applied Geophysics",
+    "doi": "https://doi.org/10.1016/j.jappgeo.2012.09.001",
+    "citas": 51
+   },
+   {
+    "año": 1981,
+    "titulo": "A remote sensing evaluation of potential for sinkhole occurrence",
+    "fuente": "NASA STI Repository (National Aeronautics and Space Administration)",
+    "doi": null,
+    "citas": 2
+   },
+   {
+    "año": 2005,
+    "titulo": "Creation, analysis, and evaluation of remote sensing sinkhole databases for Pinellas County, Florida",
+    "fuente": null,
+    "doi": null,
+    "citas": 4
+   },
+   {
+    "año": 2020,
+    "titulo": "Detection of sinkhole occurrence, experiences from South Africa",
+    "fuente": "Proceedings of the International Association of Hydrological Sciences",
+    "doi": "https://doi.org/10.5194/piahs-382-77-2020",
+    "citas": 9
+   },
+   {
+    "año": 2023,
+    "titulo": "Sinkhole risk mapping and early warning: the case of Camaiore (Italy)",
+    "fuente": "Frontiers in Earth Science",
+    "doi": "https://doi.org/10.3389/feart.2023.1172727",
+    "citas": 15
+   },
+   {
+    "año": 2025,
+    "titulo": "Advancing Sinkhole Susceptibility Mapping in Urbanised Karst Landscapes",
+    "fuente": "Revue internationale de géomatique",
+    "doi": "https://doi.org/10.32604/rig.2025.070997",
+    "citas": 2
+   },
+   {
+    "año": 2026,
+    "titulo": "Urban sinkholes and implications in coastal cliff retreat",
+    "fuente": "Italian journal of engineering geology and environment",
+    "doi": null,
+    "citas": 0
+   },
+   {
+    "año": 2017,
+    "titulo": "Coupling of field investigations and remote sensing data for karst hazards in Egypt: case study around the Sohag City",
+    "fuente": "Arabian Journal of Geosciences",
+    "doi": "https://doi.org/10.1007/s12517-017-3029-6",
+    "citas": 9
+   },
+   {
+    "año": 2015,
+    "titulo": "Sinkhole monitoring and early warning: An experimental and successful GB-InSAR application",
+    "fuente": "Geomorphology",
+    "doi": "https://doi.org/10.1016/j.geomorph.2015.04.018",
+    "citas": 162
+   },
+   {
+    "año": 2024,
+    "titulo": "Direct and indirect prospecting to detect and characterise sinkhole features in urban evaporitic environments",
+    "fuente": "Italian journal of engineering geology and environment",
+    "doi": "https://doi.org/10.4408/ijege.2024-01.s-06",
+    "citas": 4
+   },
+   {
+    "año": 2022,
+    "titulo": "Distributed fibre optic sensing for sinkhole early warning: experimental study",
+    "fuente": "Géotechnique",
+    "doi": "https://doi.org/10.1680/jgeot.21.00154",
+    "citas": 45
+   },
+   {
+    "año": 2018,
+    "titulo": "Sinkhole clusters after heavy rainstorms",
+    "fuente": "Journal of Cave and Karst Studies",
+    "doi": "https://doi.org/10.4311/2017es0105",
+    "citas": 25
+   },
+   {
+    "año": 2026,
+    "titulo": "Detecting and assessing salt dissolution-induced subsidence in an urban area using open-access remote-sensed data (Monóvar, SE Spain)",
+    "fuente": "Engineering Geology",
+    "doi": "https://doi.org/10.1016/j.enggeo.2026.109103",
+    "citas": 1
+   },
+   {
+    "año": 2023,
+    "titulo": "Numerical investigation of fibre-optic sensing for sinkhole detection",
+    "fuente": "Géotechnique",
+    "doi": "https://doi.org/10.1680/jgeot.22.00241",
+    "citas": 12
+   },
+   {
+    "año": 1970,
+    "titulo": "Catastrophes: Sources of Sinkholes",
+    "fuente": "Nature",
+    "doi": "https://doi.org/10.1038/226801b0",
+    "citas": 0
+   }
+  ]
+ },
+ "drenaje_colapso": {
+  "consulta": "road collapse sewer pipe machine learning",
+  "total": 1452,
+  "url": "https://api.openalex.org/works?search=road+collapse+sewer+pipe+machine+learning&per-page=15&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cprimary_location%2Ccited_by_count",
+  "top": [
+   {
+    "año": 2024,
+    "titulo": "A machine learning approach for predicting and localizing the failure and damage point in sewer networks due to pipe properties",
+    "fuente": "Journal of Water and Health",
+    "doi": "https://doi.org/10.2166/wh.2024.249",
+    "citas": 33
+   },
+   {
+    "año": 2022,
+    "titulo": "Comparison of Machine Learning Techniques for Condition Assessment of Sewer Network",
+    "fuente": "IEEE Access",
+    "doi": "https://doi.org/10.1109/access.2022.3222823",
+    "citas": 32
+   },
+   {
+    "año": 2022,
+    "titulo": "GPR monitoring for road transport infrastructure: A systematic review and machine learning insights",
+    "fuente": "Construction and Building Materials",
+    "doi": "https://doi.org/10.1016/j.conbuildmat.2022.126686",
+    "citas": 222
+   },
+   {
+    "año": 2024,
+    "titulo": "Integrating Machine Learning and GIS for Sewer Condition Assessment and Visualization",
+    "fuente": "NVA (Nasjonalt vitenarkiv)",
+    "doi": null,
+    "citas": 0
+   },
+   {
+    "año": 2023,
+    "titulo": "Predicting sewer structural condition using hybrid machine learning algorithms",
+    "fuente": "Urban Water Journal",
+    "doi": "https://doi.org/10.1080/1573062x.2023.2217430",
+    "citas": 17
+   },
+   {
+    "año": 2025,
+    "titulo": "Development of Machine Learning Based Prediction Models to Prioritize the Sewer Inspections",
+    "fuente": "Journal of Civil Engineering and Architecture",
+    "doi": "https://doi.org/10.17265/1934-7359/2025.03.001",
+    "citas": 1
+   },
+   {
+    "año": 2026,
+    "titulo": "Novel Sewer Defect Prediction Leveraging Advanced Machine Learning (ML) Models",
+    "fuente": "Water Environment Research",
+    "doi": "https://doi.org/10.1002/wer.70338",
+    "citas": 0
+   },
+   {
+    "año": 2024,
+    "titulo": "Modeling transient mixed flows in sewer systems with data fusion via physics-informed machine learning",
+    "fuente": "Water Research X",
+    "doi": "https://doi.org/10.1016/j.wroa.2024.100266",
+    "citas": 22
+   },
+   {
+    "año": 2021,
+    "titulo": "Risk-Based Prioritization of Sewer Pipe Inspection from Infrastructure Asset Management Perspective",
+    "fuente": "Sustainability",
+    "doi": "https://doi.org/10.3390/su13137213",
+    "citas": 32
+   },
+   {
+    "año": 2024,
+    "titulo": "Lightweight Sewer Pipe Crack Detection Method Based on Amphibious Robot and Improved YOLOv8n",
+    "fuente": "Sensors",
+    "doi": "https://doi.org/10.3390/s24186112",
+    "citas": 23
+   },
+   {
+    "año": 2019,
+    "titulo": "Sewer Pipes Condition Prediction Models: A State-of-the-Art Review",
+    "fuente": "Infrastructures",
+    "doi": "https://doi.org/10.3390/infrastructures4040064",
+    "citas": 95
+   },
+   {
+    "año": 2018,
+    "titulo": "Sewer Condition Prediction and Analysis of Explanatory Factors",
+    "fuente": "Water",
+    "doi": "https://doi.org/10.3390/w10091239",
+    "citas": 82
+   },
+   {
+    "año": 2022,
+    "titulo": "The monitoring approaches and non-destructive testing technologies for sewer pipelines",
+    "fuente": "Water Science & Technology",
+    "doi": "https://doi.org/10.2166/wst.2022.120",
+    "citas": 62
+   },
+   {
+    "año": 2026,
+    "titulo": "From wetting-front coalescence to urban road collapse: interpretable machine learning of hydro-mechanical failure under coupled rainfall and pipeline leakage",
+    "fuente": "Scientific Reports",
+    "doi": "https://doi.org/10.1038/s41598-026-73498-4",
+    "citas": 0
+   },
+   {
+    "año": 2022,
+    "titulo": "Predicting the microbiologically induced concrete corrosion in sewer based on XGBoost algorithm",
+    "fuente": "Case Studies in Construction Materials",
+    "doi": "https://doi.org/10.1016/j.cscm.2022.e01649",
+    "citas": 58
+   }
+  ]
+ },
+ "insar_sinkhole_precursor": {
+  "consulta": "sinkhole InSAR precursory deformation",
+  "total": 151,
+  "url": "https://api.openalex.org/works?search=sinkhole+InSAR+precursory+deformation&per-page=15&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cprimary_location%2Ccited_by_count",
+  "top": [
+   {
+    "año": 2014,
+    "titulo": "Bayou Corne, Louisiana, sinkhole: Precursory deformation measured by radar interferometry",
+    "fuente": "Geology",
+    "doi": "https://doi.org/10.1130/g34972.1",
+    "citas": 72
+   },
+   {
+    "año": 2022,
+    "titulo": "Use of LSTM for Sinkhole-Related Anomaly Detection and Classification of InSAR Deformation Time Series",
+    "fuente": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+    "doi": "https://doi.org/10.1109/jstars.2022.3180994",
+    "citas": 60
+   },
+   {
+    "año": 2022,
+    "titulo": "Supervised LSTM Modelling for Classification of Sinkhole-related Anomalous InSAR Deformation Time Series",
+    "fuente": "EGU General Assembly Conference Abstracts",
+    "doi": "https://doi.org/10.5194/egusphere-egu22-4618",
+    "citas": 0
+   },
+   {
+    "año": 2021,
+    "titulo": "Analysis of the Deformation Behavior and Sinkhole Risk in Kerdabad, Iran Using the PS-InSAR Method",
+    "fuente": "Remote Sensing",
+    "doi": "https://doi.org/10.3390/rs13142696",
+    "citas": 37
+   },
+   {
+    "año": 2015,
+    "titulo": "Sinkhole monitoring and early warning: An experimental and successful GB-InSAR application",
+    "fuente": "Geomorphology",
+    "doi": "https://doi.org/10.1016/j.geomorph.2015.04.018",
+    "citas": 162
+   },
+   {
+    "año": 2023,
+    "titulo": "InSAR Time Series Analysis for Sinkhole Detection using Deep Learning",
+    "fuente": null,
+    "doi": "https://doi.org/10.3990/1.9789036557283",
+    "citas": 4
+   },
+   {
+    "año": 2015,
+    "titulo": "InSAR-based modeling and analysis of sinkholes along the Dead Sea coastline",
+    "fuente": "Geophysical Research Letters",
+    "doi": "https://doi.org/10.1002/2015gl066053",
+    "citas": 49
+   },
+   {
+    "año": 2021,
+    "titulo": "Sinkhole Scanner: A New Method to Detect Sinkhole-Related Spatio-Temporal Patterns in InSAR Deformation Time Series",
+    "fuente": "Remote Sensing",
+    "doi": "https://doi.org/10.3390/rs13152906",
+    "citas": 12
+   },
+   {
+    "año": 2020,
+    "titulo": "InSAR Detection of Localized Subsidence Induced by Sinkhole Activity in Suburban West-Central Florida",
+    "fuente": "Proceedings of the International Association of Hydrological Sciences",
+    "doi": "https://doi.org/10.5194/piahs-382-155-2020",
+    "citas": 15
+   },
+   {
+    "año": 2015,
+    "titulo": "Pre-Event and Post-Formation Ground Movement Associated with the Bayou Corne Sinkhole",
+    "fuente": "Sinkholes and the Engineering and Environmental Impacts of Karst",
+    "doi": "https://doi.org/10.5038/9780991000951.1083",
+    "citas": 14
+   },
+   {
+    "año": 2021,
+    "titulo": "Land Subsidence and Its Relations with Sinkhole Activity in Karapınar Region, Turkey: A Multi-Sensor InSAR Time Series Study",
+    "fuente": "Sensors",
+    "doi": "https://doi.org/10.3390/s21030774",
+    "citas": 81
+   },
+   {
+    "año": 2022,
+    "titulo": "Machine learning for sinkhole risk mapping in Guidonia-Bagni di Tivoli plain (Rome), Italy",
+    "fuente": "Geocarto International",
+    "doi": "https://doi.org/10.1080/10106049.2022.2113455",
+    "citas": 39
+   },
+   {
+    "año": 2016,
+    "titulo": "Ongoing Deformation of Sinkholes in Wink, Texas, Observed by Time-Series Sentinel-1A SAR Interferometry (Preliminary Results)",
+    "fuente": "Remote Sensing",
+    "doi": "https://doi.org/10.3390/rs8040313",
+    "citas": 61
+   },
+   {
+    "año": 2021,
+    "titulo": "The Detection of Active Sinkholes by Airborne Differential LiDAR DEMs and InSAR Cloud Computing Tools",
+    "fuente": "Remote Sensing",
+    "doi": "https://doi.org/10.3390/rs13163261",
+    "citas": 16
+   },
+   {
+    "año": 2025,
+    "titulo": "Unsupervised Anomaly Detection for Volcanic Deformation in InSAR Imagery",
+    "fuente": "Earth and Space Science",
+    "doi": "https://doi.org/10.1029/2024ea003892",
+    "citas": 12
+   }
+  ]
+ },
+ "guadalajara": {
+  "consulta": "Guadalajara sinkhole",
+  "total": 80,
+  "url": "https://api.openalex.org/works?search=Guadalajara+sinkhole&per-page=15&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cprimary_location%2Ccited_by_count",
+  "top": [
+   {
+    "año": 2025,
+    "titulo": "Water scarcity in areas with high densities in the Guadalajara Metropolitan Area, a challenge for the year 2050.",
+    "fuente": "International Journal of Exact Sciences.",
+    "doi": "https://doi.org/10.22533/at.ed.153222529042",
+    "citas": 0
+   },
+   {
+    "año": 1997,
+    "titulo": "Cuevas y simas de la zona centro: 80 cavidades : Cuenca, Guadalajara, Soria, Madrid y Segovia",
+    "fuente": "Dialnet (Universidad de la Rioja)",
+    "doi": null,
+    "citas": 0
+   },
+   {
+    "año": 2001,
+    "titulo": "Un poblado en la Edad del Bronce en el abrigo y dolina de Los Enebrales (Tamajón, Guadalajara)",
+    "fuente": "Wad-al-Hayara: Revista de estudios de Guadalajara",
+    "doi": null,
+    "citas": 4
+   },
+   {
+    "año": 2001,
+    "titulo": "Un poblado de la Edad del Bronce en el abrigo y dolina de Los Enebrales (Tamajón, Guadalajara)",
+    "fuente": "Dialnet (Universidad de la Rioja)",
+    "doi": null,
+    "citas": 1
+   },
+   {
+    "año": 1994,
+    "titulo": "Campo de dolinas \"Las Pozas\" sobre facies yesífera en el sector oriental de la cuenca de Madrid (Mazuecos, Guadalajara): notas paisajísticas y geomorfológicas preliminares",
+    "fuente": "Dialnet (Universidad de la Rioja)",
+    "doi": null,
+    "citas": 2
+   },
+   {
+    "año": 2016,
+    "titulo": "An analysis of road pavement collapses and traffic safety hazards resulting from leaky sewers",
+    "fuente": "The Baltic Journal of Road and Bridge Engineering",
+    "doi": "https://doi.org/10.3846/bjrbe.2016.29",
+    "citas": 45
+   },
+   {
+    "año": 1996,
+    "titulo": "Gypsum karst of the world: a brief overview",
+    "fuente": "International Journal of Speleology",
+    "doi": "https://doi.org/10.5038/1827-806x.25.3.12",
+    "citas": 59
+   },
+   {
+    "año": 2017,
+    "titulo": "Consideraciones sobre la calidad del agua del río Santiago (México) y cartografía de vulnerabilidad a la contaminación de acuíferos de su cuenca, para una adecuada gestión y planificación hidrológica",
+    "fuente": "Repositorio Institucional de la Universidad de Málaga (University of Málaga)",
+    "doi": null,
+    "citas": 3
+   },
+   {
+    "año": 2010,
+    "titulo": "Organización de información geomorfológica orientada a la ordenación y gestión de espacios naturales. El caso de Covalagua y Las Tuerces (Palencia, España)",
+    "fuente": "Boletín de la Real Sociedad Española de Historia Natural. Sección geológica",
+    "doi": null,
+    "citas": 11
+   },
+   {
+    "año": 2014,
+    "titulo": "Climate, palaeohydrology and land use change in the Central Iberian Range over the last 1.6 kyr: The La Parra Lake record",
+    "fuente": "The Holocene",
+    "doi": "https://doi.org/10.1177/0959683614540960",
+    "citas": 24
+   },
+   {
+    "año": 1998,
+    "titulo": "Altitudinal gradients in tropical forest composition, structure, and diversity in the Sierra de Manantlán",
+    "fuente": "Journal of Ecology",
+    "doi": "https://doi.org/10.1046/j.1365-2745.1998.00325.x",
+    "citas": 493
+   },
+   {
+    "año": 2013,
+    "titulo": "Active sinking at the bottom of the Rincón de Parangueo Maar (Guanajuato, México) and its probable relation with subsidence faults at Salamanca and Celaya",
+    "fuente": "Boletín de la Sociedad Geológica Mexicana",
+    "doi": "https://doi.org/10.18268/bsgm2013v65n1a13",
+    "citas": 45
+   },
+   {
+    "año": 2005,
+    "titulo": "Desarrollo de grietas en el fraccionamiento Prados de Nextipac, Municipio de Zapopan, Jalisco",
+    "fuente": "GEOS",
+    "doi": null,
+    "citas": 14
+   },
+   {
+    "año": 2024,
+    "titulo": "Leak Diagnosis in Branched Pipeline Systems Based on a Robust Differentiation Scheme",
+    "fuente": "IEEE Access",
+    "doi": "https://doi.org/10.1109/access.2024.3393976",
+    "citas": 4
+   },
+   {
+    "año": 2025,
+    "titulo": "Underwater paleontology inside cenotes reveals the Miocene-Pliocene fish diversity in the Yucatan Peninsula, southeast Mexico",
+    "fuente": "PLoS ONE",
+    "doi": "https://doi.org/10.1371/journal.pone.0315382",
+    "citas": 2
+   }
+  ]
+ },
+ "guadalajara_hundimiento": {
+  "consulta": "Guadalajara hundimiento socavón",
+  "total": 11,
+  "url": "https://api.openalex.org/works?search=Guadalajara+hundimiento+socav%C3%B3n&per-page=15&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cprimary_location%2Ccited_by_count",
+  "top": [
+   {
+    "año": 2013,
+    "titulo": "Infraestructura hidráulica en Guadalajara para el abastecimiento de agua potable: el caso de sustentabilidad en las galerías filtrantes de Guadalajara",
+    "fuente": "Relaciones Estudios de Historia y Sociedad",
+    "doi": "https://doi.org/10.24901/rehs.v34i136.170",
+    "citas": 18
+   },
+   {
+    "año": 2020,
+    "titulo": "La contaminación ambiental ocasionada por la minería en la provincia de El Oro",
+    "fuente": "Estudios de la Gestión revista internacional de administración",
+    "doi": "https://doi.org/10.32719/25506641.2020.8.8",
+    "citas": 90
+   },
+   {
+    "año": 2017,
+    "titulo": "El rescate de tesoros ocultos: la organización de los mineros para las obras del tajo a cielo abierto en el Cerro de San Pedro Potosí, durante el siglo XVII.",
+    "fuente": "Dialnet (Universidad de la Rioja)",
+    "doi": null,
+    "citas": 1
+   },
+   {
+    "año": 2012,
+    "titulo": "Optimización de los procesos de desarrollo y construcción en mineria de Block Caving. Caso estudio mina El Teniente Codelco Chile",
+    "fuente": "Universidad de Chile",
+    "doi": null,
+    "citas": 6
+   },
+   {
+    "año": 1979,
+    "titulo": "Historia del puente en España",
+    "fuente": "Informes de la Construcción",
+    "doi": "https://doi.org/10.3989/ic.1979.v32.i310.2481",
+    "citas": 2
+   },
+   {
+    "año": 1985,
+    "titulo": "Los cien días: La aristocracia criolla y la independencia",
+    "fuente": "INDIANA - Estudios Antropológicos sobre América Latina y el Caribe",
+    "doi": "https://doi.org/10.18441/ind.v10i0.195-213",
+    "citas": 2
+   },
+   {
+    "año": 2012,
+    "titulo": "Retrato de una decadencia: régimen laboral y sistema de explotación en Huancavelica, 1784-1814",
+    "fuente": "Institutional Repository of the University of Granada (University of Granada)",
+    "doi": null,
+    "citas": 10
+   },
+   {
+    "año": 2015,
+    "titulo": "Los espacios mineros abandonados. El caso de la Comunidad de Madrid",
+    "fuente": null,
+    "doi": "https://doi.org/10.20868/upm.thesis.39325",
+    "citas": 3
+   },
+   {
+    "año": 2013,
+    "titulo": "El servicio personal de los indios de la Nueva España en la Real obra del desagüe de la Ciudad de México en el Siglo XVII",
+    "fuente": null,
+    "doi": "https://doi.org/10.24275/uami.kw52j825f",
+    "citas": 0
+   },
+   {
+    "año": 1904,
+    "titulo": "Reseña del Desarrollo de la Geología en México",
+    "fuente": "Boletín de la Sociedad Geológica Mexicana",
+    "doi": "https://doi.org/10.18268/bsgm1904v1n1a3",
+    "citas": 18
+   },
+   {
+    "año": 2011,
+    "titulo": "La restauración monumental durante la postguerra en Extremadura y la Dirección General de Bellas Artes: 1940-1958",
+    "fuente": "Institutional Repository University of Extremadura (University of Extremadura)",
+    "doi": null,
+    "citas": 3
+   }
+  ]
+ },
+ "guadalajara_subsidencia": {
+  "consulta": "Guadalajara land subsidence InSAR",
+  "total": 34,
+  "url": "https://api.openalex.org/works?search=Guadalajara+land+subsidence+InSAR&per-page=15&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cprimary_location%2Ccited_by_count",
+  "top": [
+   {
+    "año": 2015,
+    "titulo": "Land subsidence, Ground Fissures and Buried Faults: InSAR Monitoring of Ciudad Guzmán (Jalisco, Mexico)",
+    "fuente": "Remote Sensing",
+    "doi": "https://doi.org/10.3390/rs70708610",
+    "citas": 71
+   },
+   {
+    "año": 2014,
+    "titulo": "Groundwater Deficit and Land Subsidence in the Lerma-Santiago-Pacifico Watershed, Mexico.",
+    "fuente": "2014 NGWA Groundwater Summit",
+    "doi": null,
+    "citas": 1
+   },
+   {
+    "año": 2022,
+    "titulo": "Land Subsidence and Aquifer‐System Storage Loss in Central Mexico: A Quasi‐Continental Investigation With Sentinel‐1 InSAR",
+    "fuente": "Geophysical Research Letters",
+    "doi": "https://doi.org/10.1029/2022gl098923",
+    "citas": 32
+   },
+   {
+    "año": 2026,
+    "titulo": "InSAR Ground Deformation and Pumping Energy Consumption Reveal Urban Water Security",
+    "fuente": "Water Resources Research",
+    "doi": "https://doi.org/10.1029/2025wr040704",
+    "citas": 2
+   },
+   {
+    "año": 2023,
+    "titulo": "Underground Gas Storage Monitoring Using Free and Open Source InSAR Data: A Case Study from Yela (Spain)",
+    "fuente": "Energies",
+    "doi": "https://doi.org/10.3390/en16176392",
+    "citas": 21
+   },
+   {
+    "año": 2018,
+    "titulo": "Multi-sensor monitoring of Ciudad Guzman (Mexico) ground subsidence",
+    "fuente": "Procedia Computer Science",
+    "doi": "https://doi.org/10.1016/j.procs.2018.10.051",
+    "citas": 3
+   },
+   {
+    "año": 2026,
+    "titulo": "Protected Agriculture Mapping as a Proxy for Groundwater Abstraction in Subsidence-affected Areas: A Remote Sensing Approach",
+    "fuente": "Earth Systems and Environment",
+    "doi": "https://doi.org/10.1007/s41748-026-01320-2",
+    "citas": 0
+   },
+   {
+    "año": 2023,
+    "titulo": "A Classification Tree for Modeling Ground Fractures from Subsidence",
+    "fuente": "Applied Sciences",
+    "doi": "https://doi.org/10.3390/app13053123",
+    "citas": 4
+   },
+   {
+    "año": 2015,
+    "titulo": "Subsidence monitoring with geotechnical instruments in the Mexicali Valley, Baja California, Mexico",
+    "fuente": "Proceedings of the International Association of Hydrological Sciences",
+    "doi": "https://doi.org/10.5194/piahs-372-243-2015",
+    "citas": 6
+   },
+   {
+    "año": 2023,
+    "titulo": "Microearthquakes in the Guadalajara Metropolitan Zone, Mexico: evidence from buried active faults in Tesistán Valley, Zapopan",
+    "fuente": "Natural Hazards",
+    "doi": "https://doi.org/10.1007/s11069-022-05806-w",
+    "citas": 7
+   },
+   {
+    "año": 2013,
+    "titulo": "Active sinking at the bottom of the Rincón de Parangueo Maar (Guanajuato, México) and its probable relation with subsidence faults at Salamanca and Celaya",
+    "fuente": "Boletín de la Sociedad Geológica Mexicana",
+    "doi": "https://doi.org/10.18268/bsgm2013v65n1a13",
+    "citas": 45
+   },
+   {
+    "año": 2011,
+    "titulo": "Aplicación de DInSAR a los estudios de subsidencia en el Valle de Mexicali",
+    "fuente": "Boletín de la Sociedad Geológica Mexicana",
+    "doi": "https://doi.org/10.18268/bsgm2011v63n1a1",
+    "citas": 12
+   },
+   {
+    "año": 2020,
+    "titulo": "Unraveling intractable water conflicts: the entanglement of science and politics in decision-making on large hydraulic infrastructure",
+    "fuente": "Hydrology and earth system sciences",
+    "doi": "https://doi.org/10.5194/hess-24-4903-2020",
+    "citas": 37
+   },
+   {
+    "año": 2023,
+    "titulo": "Comment on gc-2022-15",
+    "fuente": "Geoscience Communication",
+    "doi": "https://doi.org/10.5194/gc-2022-15-rc1",
+    "citas": 0
+   },
+   {
+    "año": 2012,
+    "titulo": "Tectonic and seismic implications of an intersegment rupture",
+    "fuente": "Tectonophysics",
+    "doi": "https://doi.org/10.1016/j.tecto.2012.04.010",
+    "citas": 111
+   }
+  ]
+ },
+ "mexico_subsidencia": {
+  "consulta": "Mexico City land subsidence InSAR Sentinel-1",
+  "total": 1256,
+  "url": "https://api.openalex.org/works?search=Mexico+City+land+subsidence+InSAR+Sentinel-1&per-page=15&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cprimary_location%2Ccited_by_count",
+  "top": [
+   {
+    "año": 2020,
+    "titulo": "Present-day land subsidence rates, surface faulting hazard and risk in Mexico City with 2014–2020 Sentinel-1 IW InSAR",
+    "fuente": "Remote Sensing of Environment",
+    "doi": "https://doi.org/10.1016/j.rse.2020.112161",
+    "citas": 279
+   },
+   {
+    "año": 2022,
+    "titulo": "Land Subsidence and Aquifer‐System Storage Loss in Central Mexico: A Quasi‐Continental Investigation With Sentinel‐1 InSAR",
+    "fuente": "Geophysical Research Letters",
+    "doi": "https://doi.org/10.1029/2022gl098923",
+    "citas": 32
+   },
+   {
+    "año": 2020,
+    "titulo": "Sentinel-1 InSAR Assessment of Present-Day Land Subsidence Due to Exploitation of Groundwater Resources in Central Mexico",
+    "fuente": "IEEE International Geoscience and Remote Sensing Symposium (IGARSS)",
+    "doi": "https://doi.org/10.1109/igarss39084.2020.9323247",
+    "citas": 7
+   },
+   {
+    "año": 2022,
+    "titulo": "Land subsidence hotspots in Central Mexico: from Sentinel-1 InSAR evidence to risk maps",
+    "fuente": "EGU General Assembly Conference Abstracts",
+    "doi": "https://doi.org/10.5194/egusphere-egu22-1467",
+    "citas": 0
+   },
+   {
+    "año": 2020,
+    "titulo": "Satellite InSAR survey of structurally-controlled land subsidence due to groundwater exploitation in the Aguascalientes Valley, Mexico",
+    "fuente": "Remote Sensing of Environment",
+    "doi": "https://doi.org/10.1016/j.rse.2020.112254",
+    "citas": 136
+   },
+   {
+    "año": 2016,
+    "titulo": "Mexico City land subsidence in 2014–2015 with Sentinel-1 IW TOPS: Results using the Intermittent SBAS (ISBAS) technique",
+    "fuente": "International Journal of Applied Earth Observation and Geoinformation",
+    "doi": "https://doi.org/10.1016/j.jag.2016.06.015",
+    "citas": 198
+   },
+   {
+    "año": 2025,
+    "titulo": "Monitoring land subsidence due to groundwater extraction in the Mexico city basin using InSAR",
+    "fuente": "International Journal of Geography Geology and Environment",
+    "doi": "https://doi.org/10.22271/27067483.2025.v7.i10d.742",
+    "citas": 0
+   },
+   {
+    "año": 2020,
+    "titulo": "Land Subsidence risk maps and InSAR based angular distortion structural vulnerability assessment: an example in Mexico City",
+    "fuente": "Proceedings of the International Association of Hydrological Sciences",
+    "doi": "https://doi.org/10.5194/piahs-382-583-2020",
+    "citas": 39
+   },
+   {
+    "año": 2021,
+    "titulo": "Sentinel-1 InSAR survey to constrain subsidence-induced surface faulting and quantify its induced risk in major cities of central Mexico",
+    "fuente": "EGU General Assembly Conference Abstracts",
+    "doi": "https://doi.org/10.5194/egusphere-egu21-15723",
+    "citas": 2
+   },
+   {
+    "año": 2021,
+    "titulo": "Urban growth and land subsidence: Multi-decadal investigation using human settlement data and satellite InSAR in Morelia, Mexico",
+    "fuente": "The Science of The Total Environment",
+    "doi": "https://doi.org/10.1016/j.scitotenv.2021.152211",
+    "citas": 88
+   },
+   {
+    "año": 2021,
+    "titulo": "LAND SUBSIDENCE HAZARD IN IRAN REVEALED BY COUNTRY-SCALE ANALYSIS OF SENTINEL-1 INSAR",
+    "fuente": "The international archives of the photogrammetry, remote sensing and spatial information sciences/International archives of the photogrammetry, remote sensing and spatial information sciences",
+    "doi": "https://doi.org/10.5194/isprs-archives-xliii-b3-2021-155-2021",
+    "citas": 16
+   },
+   {
+    "año": 2023,
+    "titulo": "Sentinel-1 InSAR-derived land subsidence assessment along the Texas Gulf Coast",
+    "fuente": "International Journal of Applied Earth Observation and Geoinformation",
+    "doi": "https://doi.org/10.1016/j.jag.2023.103544",
+    "citas": 32
+   },
+   {
+    "año": 2019,
+    "titulo": "Insar Reveals the Long Term Subsidence and Potential Landdegradation in Mexico City from 2004 to 2018 with Five Sar Sensors",
+    "fuente": "IEEE International Geoscience and Remote Sensing Symposium (IGARSS)",
+    "doi": "https://doi.org/10.1109/igarss.2019.8898242",
+    "citas": 2
+   },
+   {
+    "año": 2024,
+    "titulo": "GNSS and Sentinel-1 InSAR Integrated Long-Term Subsidence Monitoring in Quetta and Mastung Districts, Balochistan, Pakistan",
+    "fuente": "Remote Sensing",
+    "doi": "https://doi.org/10.3390/rs16091521",
+    "citas": 14
+   },
+   {
+    "año": 2021,
+    "titulo": "Assessing subsidence of Mexico City from InSAR and LandSat ETM+ with CGPS and SVM",
+    "fuente": "Geoenvironmental Disasters",
+    "doi": "https://doi.org/10.1186/s40677-021-00179-x",
+    "citas": 35
+   }
+  ]
+ },
+ "latam_sinkhole": {
+  "consulta": "sinkhole Latin America remote sensing",
+  "total": 529,
+  "url": "https://api.openalex.org/works?search=sinkhole+Latin+America+remote+sensing&per-page=15&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cprimary_location%2Ccited_by_count",
+  "top": [
+   {
+    "año": 2024,
+    "titulo": "Coping with Sinkholes: A Systematic Literature Review",
+    "fuente": "Journal of Environmental & Earth Sciences",
+    "doi": "https://doi.org/10.30564/jees.v6i3.6812",
+    "citas": 4
+   },
+   {
+    "año": 2022,
+    "titulo": "Remote Sensing of Geomorphodiversity Linked to Biodiversity—Part III: Traits, Processes and Remote Sensing Characteristics",
+    "fuente": "Remote Sensing",
+    "doi": "https://doi.org/10.3390/rs14092279",
+    "citas": 41
+   },
+   {
+    "año": 2026,
+    "titulo": "Archaeological micromorphology in Latin America: an overview",
+    "fuente": "Frontiers in Environmental Archaeology",
+    "doi": "https://doi.org/10.3389/fearc.2026.1874207",
+    "citas": 0
+   },
+   {
+    "año": 2025,
+    "titulo": "Water – Handbook of the Anthropocene in Latin America IV",
+    "fuente": "transcript Verlag eBooks",
+    "doi": "https://doi.org/10.14361/9783839470145",
+    "citas": 2
+   },
+   {
+    "año": 2019,
+    "titulo": "The Anthropology of Latin America and the Caribbean",
+    "fuente": "Routledge eBooks",
+    "doi": "https://doi.org/10.4324/9781315560427",
+    "citas": 7
+   },
+   {
+    "año": 2019,
+    "titulo": "Earth Observation, Remote Sensing and Geoscientific Ground Investigations for Archaeological and Heritage Research",
+    "fuente": "MDPI eBooks",
+    "doi": "https://doi.org/10.3390/books978-3-03921-194-4",
+    "citas": 1
+   },
+   {
+    "año": 2010,
+    "titulo": "Locating Aguadas in Northern Guatemala Using Remote Sensing",
+    "fuente": "OhioLink ETD Center (Ohio Library and Information Network)",
+    "doi": null,
+    "citas": 3
+   },
+   {
+    "año": 2019,
+    "titulo": "LAC 2019 : 25th Latin-American Colloquium of Geosciences : program and abstracts : Universität Hamburg, Germany September 18-21, 2019",
+    "fuente": "Geo-Leo e-docs (Deutsche Initiative für Netzwerkinformation)",
+    "doi": "https://doi.org/10.23689/fidgeo-3609",
+    "citas": 0
+   },
+   {
+    "año": 2023,
+    "titulo": "Protecting Water and Sanitation Infrastructure from Cyberthreats: A Cybersecurity Study for Latin America and the Caribbean",
+    "fuente": null,
+    "doi": "https://doi.org/10.18235/0004876",
+    "citas": 10
+   },
+   {
+    "año": 2020,
+    "titulo": "Remoteness Reconsidered: The Atacama Desert and International Law",
+    "fuente": "University of Michigan Press eBooks",
+    "doi": "https://doi.org/10.3998/mpub.11728155",
+    "citas": 4
+   },
+   {
+    "año": 2024,
+    "titulo": "Application of Remote Sensing for Identifying Soil Erosion Processes on a Regional Scale: An Innovative Approach to Enhance the Erosion Potential Model",
+    "fuente": "Remote Sensing",
+    "doi": "https://doi.org/10.3390/rs16132390",
+    "citas": 44
+   },
+   {
+    "año": 2017,
+    "titulo": "Vegetation sensitivity to droughts (1982-2011) through remote sensing in the Yucatan Peninsula, Mexico",
+    "fuente": "Nottingham ePrints (University of Nottingham)",
+    "doi": null,
+    "citas": 0
+   },
+   {
+    "año": 2019,
+    "titulo": "A remote sensing approach to the quantification of local to global scale social-ecological impacts of anthropogenic landscape changes",
+    "fuente": "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)",
+    "doi": null,
+    "citas": 0
+   },
+   {
+    "año": 2025,
+    "titulo": "Bibliometric Insights into Terracing Effects on Water Resources Under Climate Change: Advances in Remote Sensing and GIS Applications",
+    "fuente": "Water",
+    "doi": "https://doi.org/10.3390/w17081125",
+    "citas": 7
+   },
+   {
+    "año": 2016,
+    "titulo": "Abstract Book: Papers and Posters, Conference of Latin Americanist Geographers, New Orleans, January 3-5, 2017",
+    "fuente": "LSU Scholarly Repository (Louisiana State University)",
+    "doi": null,
+    "citas": 0
+   }
+  ]
+ },
+ "igarss_sinkhole": {
+  "consulta": "sinkhole",
+  "total": 2993,
+  "url": "https://api.openalex.org/works?search=sinkhole&per-page=50&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cprimary_location%2Ccited_by_count&filter=primary_location.source.type%3Aconference",
+  "top": []
+ }
+}
