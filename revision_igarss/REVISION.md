@@ -245,3 +245,41 @@ Script: `policentro.py`. Usa la distancia al centro histórico más cercano: Gua
   - 2026: +0.086, IC [+0.028, +0.157].
   - Dentro de anillos medidos con esta distancia, en 2026: 0.798 contra 0.539.
 - **Conclusión:** la distancia a la Catedral es la línea base más exigente, y es la que conviene reportar. Al revisor le podemos decir que probamos la alternativa de varios centros y que resultó más débil.
+
+### Error de calibración de Sentinel-2 en la fase 2, y prueba con imágenes de 2025 (2 de diciembre)
+
+**El error.** En el catálogo Earth Search, los valores crudos de todas las escenas (2020, 2025 y 2026) ya vienen sin el +1000 de la línea base 04.00: el rojo tiene un percentil 5 de 230 a 400. Aun así, el STAC declara un offset de −0.1.
+
+- La regla de `src/02` aplica −0.1 cuando el percentil 5 de una banda es ≥ 950, y lo decide **banda por banda**.
+- En NIR y SWIR16, que son brillantes, casi siempre se aplica; en rojo y verde, no.
+- Resultado: se le resta 0.1 al NIR y al SWIR en todas las escenas de 2026, en todas las de 2025 y en 4 de las 8 de 2020. Eso sesga NDVI, NDBI y MNDWI.
+- Además, en 2020 entraban escenas duplicadas (la misma fecha con versión `_0` y `_1`).
+
+**La corrección** (`fase2_corregida.py`) usa offset 0 en todas las bandas y una escena por fecha. Con ella, el NDVI medio queda en 0.42 (2020), 0.43 (2025) y 0.49 (2026), contra 0.34 y 0.32 en la versión original.
+
+**Qué tanto cambian las variables** (correlación por celda entre la versión de Carlos y la corregida):
+
+- NDVI y NDBI: r de 0.98 a 0.99. El orden entre celdas casi no cambia.
+- ΔNDVI y ΔNDBI: r de 0.88 a 0.96.
+- MNDWI: r de 0.71 a 0.82. Es la variable más afectada.
+
+**Qué cambia en el modelo de la fase 4:**
+
+| | AUC espacial | AUC 2026 | TreeSHAP (uso / agua y terreno / drenaje) |
+|---|---|---|---|
+| Original | 0.808 | 0.871 | 62.8 / 30.6 / 6.6 |
+| Corregido | 0.807 | 0.868 | 64.4 / 27.8 / 7.8 |
+
+El top 9 corregido queda así: NDVI 2026, NDVI 2020, **presión del drenaje (sube del #6 al #3)**, densidad de población, TPI p10, CUS, **ΔNDVI p10 (baja del #2 al #7)**, pendiente y ΔNDBI. El MNDWI sale del top 9.
+
+**Las imágenes de 2025, ya corregidas, no mejoran la prueba de 2026:**
+
+- Modelo completo con 2025 frente a sin 2025: −0.008, IC [−0.024, +0.007].
+- Solo satélite con 2025 frente a sin 2025: +0.029, IC [−0.031, +0.081], no significativo.
+- Ninguna versión de solo satélite supera a la cercanía al centro.
+
+**Conclusión:**
+
+- El hallazgo principal no cambia: el uso de suelo es el primer factor, y el desempeño es el mismo.
+- Lo que sí cambia es la lectura de las variables. Lo que pesa es el **nivel de vegetación** (NDVI), no tanto su **pérdida** (ΔNDVI), que en parte era un artefacto del error. La presión del drenaje sube.
+- Que el satélite aporte poco **no** se debía a usar solo imágenes de 2020: las imágenes recientes no agregan información.
