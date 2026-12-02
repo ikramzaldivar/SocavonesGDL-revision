@@ -1,50 +1,51 @@
-# SocavonesGDL 🕳️📍
+# SocavonesGDL: revisión del modelo
 
-**Mapa y modelo predictivo de riesgo de socavones en el Área Metropolitana de Guadalajara (AMG).**
+Este repositorio es una **copia de revisión** de [SocavonesGDL](https://github.com/CarlosMuLa/SocavonesGDL), el modelo de susceptibilidad a socavones en la Zona Metropolitana de Guadalajara (2020–2026) del Equipo 7. No reemplaza al repositorio original: su objetivo es **poner a prueba y reforzar el modelo existente**, como lo haría un revisor, antes de escribir el artículo para IGARSS 2027.
 
-🌐 **Explora el mapa interactivo y los resultados en vivo:** https://socavones-gdl.carlos-muniz.workers.dev
+El código del modelo (`src/`, `data/`, `web/`, `ZocavonesApp/`, `infra/`) es el del repositorio original y no se modificó. Todo lo nuevo está en la carpeta `revision_igarss/`, y usa el mismo código de entrenamiento (`src/04_train_predict.py`), los mismos modelos y los mismos bloques espaciales de 4 km.
 
----
+Mapa del proyecto original: https://socavones-gdl.carlos-muniz.workers.dev
 
-## ¿De qué trata este proyecto?
+## Qué se revisó
 
-Cada temporada de lluvias, decenas de calles y avenidas de Guadalajara, Zapopan, Tlaquepaque, Tonalá y Tlajomulco sufren hundimientos y socavones que ponen en riesgo a peatones, automovilistas y viviendas, además de provocar cortes de agua y caos vial.
+| Prueba | Pregunta | Script |
+|---|---|---|
+| Reproducción | ¿Se obtienen los mismos resultados con el código actual? | `temporal.py`, `semillas.py`, `tabla_espacial.py` |
+| Líneas base | ¿El modelo le gana a la sola cercanía al centro o a la densidad de calles? | `pruebas.py`, `policentro.py` |
+| Incertidumbre | ¿Las diferencias entre modelos son significativas? (bootstrap por bloques y DeLong) | `incertidumbre.py` |
+| Peso de cada factor | ¿El orden de los factores depende de cuántas variables tiene cada uno? | `pilares.py` |
+| Sesgo de reporte | ¿El resultado cambia al controlar por la longitud de calles (OpenStreetMap)? | `pruebas.py` |
+| Modelo de elevación | ¿Cambia algo con FABDEM, un DEM sin edificios? | `pruebas.py` |
+| Fuentes de datos | ¿Qué aporta cada fuente (Sentinel-2, DEM, Imeplan) por sí sola? | `fuentes.py` |
+| Anillos | ¿El modelo aporta algo más que la centralidad dentro de anillos de distancia al centro? | `anillos.py`, `anillos_dif.py`, `figura_anillos.py` |
+| Calibración de Sentinel-2 | ¿Los índices espectrales están bien calculados? ¿Ayudan las imágenes de 2025? | `fase2_corregida.py`, `evaluar_corregido.py`, `s2_2025_eval.py` |
+| Literatura | ¿Qué estudios parecidos existen? (búsqueda reproducible en OpenAlex) | `literatura.py` |
+| Auditoría | Muestra de 30 socavones para revisar las etiquetas a mano | `muestra_auditoria.py` |
+| Predicción congelada | Predicciones con fecha verificable para probarlas con socavones futuros | `congelar.py` |
 
-**SocavonesGDL** nace con una idea sencilla pero ambiciosa: **pasar de reaccionar cuando la calle ya se abrió, a identificar con anticipación qué zonas de la ciudad tienen mayor riesgo de presentar un socavón.**
+## Resultados principales
 
----
+- Se reproducen la validación temporal (AUC 0.871; 75.5 % de los socavones de 2026 en el 20 % de celdas de mayor riesgo) y los pesos de TreeSHAP del modelo original.
+- El uso de suelo es el factor más fuerte en todas las pruebas. La inundación y topografía y la presión del drenaje quedan empatadas.
+- La cercanía al centro es una línea base exigente: en los bloques espaciales ningún modelo la supera, pero al anticipar 2026 el Random Forest sí (p = 0.009), y también dentro de anillos de distancia.
+- Ninguna fuente de datos sola le gana a la cercanía al centro; solo la combinación de las tres.
+- Se encontró un error de calibración en la fase 2 (`src/02`): se restaba un desfase a las bandas infrarrojas de imágenes que ya venían corregidas, y en 2020 entraban escenas repetidas. Al corregirlo, el desempeño y el peso por factor casi no cambian, pero cambia el orden de las variables: importa el nivel de vegetación más que su pérdida reciente.
+- Agregar imágenes de 2025 no mejora la predicción de 2026.
 
-## ¿Por qué ocurren los socavones en nuestra ciudad?
+El detalle de cada prueba, con números e intervalos, está en [`revision_igarss/REVISION.md`](revision_igarss/REVISION.md), y los resultados en `revision_igarss/resultados/`.
 
-A partir de nuestra investigación sobre casos históricos en la ZMG, el proyecto analiza tres factores principales que se combinan bajo el pavimento:
+## Predicción congelada
 
-1. **Cambio de uso de suelo y crecimiento urbano** 🏙️  
-   Al pavimentar zonas que antes absorbían agua y densificar colonias existentes, aumenta el escurrimiento superficial y la carga sobre el suelo.
-2. **Inundaciones y acumulación de agua** 🌧️  
-   Las tormentas intensas y las zonas donde el terreno concentra el agua saturan y erosionan rápidamente el subsuelo volcánico de Guadalajara.
-3. **Desgaste y presión sobre la red de drenaje y tuberías** 🚰  
-   Colectores antiguos, fugas de agua y tuberías rebasadas por el crecimiento de la ciudad lavan la tierra por debajo del asfalto hasta que el pavimento colapsa.
+Las predicciones del 2 de diciembre de 2026 están en la versión [`prediccion-congelada-2026-12-02`](https://github.com/ikramzaldivar/SocavonesGDL-revision/releases/tag/prediccion-congelada-2026-12-02), con su huella SHA-256, para compararlas con los socavones que ocurran después de esa fecha.
 
----
+## Cómo reproducir
 
-## ¿Con qué información trabajamos?
+1. Instalar dependencias: `pip install -r requirements.txt`
+2. Generar los datos del modelo original siguiendo [PLAN.md](PLAN.md) (fases 1 a 4).
+3. Desde `revision_igarss/`, correr `insumos.py` y después el script de la prueba que se quiera repetir.
 
-Combinamos tres tipos de fuentes para entender el panorama completo de la ciudad:
+Los rasters grandes (`*.tif`) y la descarga de OpenStreetMap no se incluyen; los scripts los regeneran.
 
-- **Registros históricos de prensa (2020–2026):** más de 130 socavones documentados y verificados en medios locales del Área Metropolitana de Guadalajara.
-- **Reportes ciudadanos:** ubicaciones y detalles enviados directamente por vecinos de la ZMG a través de la aplicación ciudadana [ZocavonesApp](https://github.com/CarlosMuLa/ZocavonesApp).
-- **Imágenes satelitales y mapas públicos oficiales:** fotografías satelitales para medir cómo ha cambiado la vegetación y el pavimento a lo largo de los años, modelos de elevación del terreno y capas oficiales de **IMEPLAN** e **INEGI** (riesgo de inundaciones, red y presión del drenaje, crecimiento poblacional, densidad y licencias de urbanización).
+## Equipo
 
----
-
-## ¿Qué buscamos lograr?
-
-- **Un mapa claro de zonas de riesgo** en el Área Metropolitana de Guadalajara que cualquier persona pueda explorar.
-- **Entender qué factor pesa más en cada zona** (inundación, saturación del drenaje o transformación urbana).
-- **Aportar evidencia útil** para prevención ciudadana, difusión comunitaria y priorización de mantenimiento preventivo.
-
----
-
-## ¿Quieres colaborar o ver el plan de trabajo?
-
-Si formas parte del equipo o quieres conocer cómo está organizado el proyecto paso a paso, consulta [PLAN.md](PLAN.md).
+Equipo 7, Laboratorio de Desarrollo, ITESO: Luisa Ikram Zaldívar Procel y Carlos Muñiz Lara (autor del modelo original).
