@@ -48,4 +48,4 @@ Los rasters grandes (`*.tif`) y la descarga de OpenStreetMap no se incluyen; los
 
 ## Equipo
 
-Equipo 7, Laboratorio de Desarrollo, ITESO: Luisa Ikram Zaldívar Procel y Carlos Muñiz Lara (autor del modelo original).
+Equipo 7, Laboratorio de Desarrollo, ITESO: Luisa Ikram Zaldívar Procel y Carlos Muñiz Lara.
