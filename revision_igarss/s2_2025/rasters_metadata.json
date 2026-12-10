@@ -1,0 +1,44 @@
+{
+  "crs": "EPSG:32613",
+  "resolution_m": 20.0,
+  "shape": [
+    1900,
+    1687
+  ],
+  "transform": [
+    20.0,
+    0.0,
+    654000.0,
+    0.0,
+    -20.0,
+    2303280.0
+  ],
+  "bbox_wgs84": [
+    -103.52,
+    20.48,
+    -103.2,
+    20.82
+  ],
+  "base_dates": "2020-06-01/2020-10-31",
+  "recent_dates": "2025-06-01/2025-10-31",
+  "tiles_2020": [
+    "MGRS-13QFC",
+    "MGRS-13QFD"
+  ],
+  "tiles_2026": [
+    "MGRS-13QFC",
+    "MGRS-13QFD"
+  ],
+  "layers": [
+    "ndvi_2020",
+    "ndvi_2026",
+    "delta_ndvi_2020_2026",
+    "ndbi_2020",
+    "ndbi_2026",
+    "delta_ndbi_2020_2026",
+    "mndwi_wet_2026",
+    "dem_elevation",
+    "slope_deg",
+    "tpi_local"
+  ]
+}

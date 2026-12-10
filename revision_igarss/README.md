@@ -37,8 +37,33 @@ Correr cada script desde esta carpeta:
 14. `shap_temporal.py`: TreeSHAP sin variables de 2026, PR-AUC de 2026 y conteo de celdas (respuesta a la revisión externa).
 15. `figura_shap.py`: Figura 7 del documento final.
 
+16. `igarss_numeros.py`: todos los números del artículo de IGARSS 2027 con Sentinel-2 corregido. Genera `celdas_corregidas.parquet` y `resultados/igarss_numeros.json`.
+17. `pilares_corregido.py` y `robustez_corregida.py`: permutación por factor, subconjuntos de 3 variables, calles y FABDEM sobre los mismos datos corregidos.
+18. `igarss_fig1_col.py`, `igarss_figuras.py` e `igarss_fig_resumen.py`: figuras del artículo y del resumen.
+
 Aparte: `literatura.py` repite la búsqueda en OpenAlex y `muestra_auditoria.py` arma el Excel para auditar 30 socavones a mano.
 
 Cada script empieza con un texto que explica qué pregunta responde, qué necesita y qué archivo produce, y tiene comentarios en cada paso. `fuentes.py` además explica la prueba de DeLong, que otros tres scripts reutilizan.
 
 Las salidas numéricas están en `resultados/`.
+
+## De dónde sale cada número del artículo de IGARSS 2027
+
+El artículo usa solo la corrida con la calibración de Sentinel-2 corregida (pasos 12, 16, 17 y 18). Los JSON de los pasos 2 a 11 son de la corrida anterior y ya no coinciden con el texto.
+
+| En el artículo | Script | Dónde está en el JSON |
+|---|---|---|
+| Número de celdas y de socavones (115 positivas, 53 en 2026, 49 en celdas nuevas) | `igarss_numeros.py` | `igarss_numeros.json` → `n` |
+| AUC por bloques espaciales (10 particiones) de LR, RF, LGBM, ensamble y cercanía al centro | `igarss_numeros.py` | `espacial` |
+| AUC de 2026, captura en el 20 % de mayor riesgo, celdas nuevas e intervalos | `igarss_numeros.py` | `temporal` |
+| RF contra cercanía al centro (+0.036) | `igarss_numeros.py` | `temporal` → `comparaciones` → `RF_vs_centro` |
+| Anillos: AUC 0.793 contra 0.702 y captura por anillo (Fig. 2b) | `igarss_numeros.py` | `anillos` |
+| Aporte por fuente de datos (Imeplan, Sentinel-2, DEM) | `igarss_numeros.py` | `fuentes` |
+| Pesos TreeSHAP por factor, con todos los años y sin 2026 (Fig. 2a) | `igarss_numeros.py` | `factores` → `shap_todos`, `shap_pre2026` |
+| AUC con un solo factor y pérdida al quitar un factor | `igarss_numeros.py` | `factores` → `solo`, `sin` |
+| Permutación agrupada por factor y subconjuntos de 3 variables | `pilares_corregido.py` | `pilares_corregido.json` → `perm`, `perm_calles`, `subconjuntos3` |
+| Control por densidad de calles y relieve con FABDEM | `robustez_corregida.py` | `robustez_corregida.json` → `calles`, `fabdem` |
+| Fig. 1 (área de estudio y mapa de riesgo de 2026) | `igarss_fig1_col.py` | `resultados/igarss_fig1_col.png` |
+| Fig. 2 (pesos por factor y anillos) | `igarss_figuras.py` | `resultados/igarss_fig2.png` |
+
+Para repetir todo desde cero: fases 1 a 3 del repositorio, `insumos.py`, `fase2_corregida.py` (una vez por año), `igarss_numeros.py` y después los scripts 17 y 18 en cualquier orden.

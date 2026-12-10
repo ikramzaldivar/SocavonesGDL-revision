@@ -1,0 +1,40 @@
+{
+ "base": {
+  "shap": {
+   "Inundaciones y topografía": 27.8,
+   "Presión sobre el drenaje": 7.8,
+   "Uso de suelo y densificación": 64.4
+  },
+  "auc26": 0.8676422566236986,
+  "top20": 0.7547169811320755
+ },
+ "calles": {
+  "shap": {
+   "Calles (control de sesgo)": 26.8,
+   "Inundaciones y topografía": 22.1,
+   "Presión sobre el drenaje": 0.8,
+   "Uso de suelo y densificación": 50.2
+  },
+  "auc26": 0.8727798779036624,
+  "top20": 0.7358490566037735
+ },
+ "fabdem": {
+  "shap": {
+   "Inundaciones y topografía": 26.4,
+   "Presión sobre el drenaje": 8.1,
+   "Uso de suelo y densificación": 65.4
+  },
+  "auc26": 0.8613285033512843,
+  "top20": 0.7547169811320755
+ },
+ "fabdem_calles": {
+  "shap": {
+   "Calles (control de sesgo)": 27.0,
+   "Inundaciones y topografía": 23.1,
+   "Presión sobre el drenaje": 2.0,
+   "Uso de suelo y densificación": 47.9
+  },
+  "auc26": 0.8708012087869513,
+  "top20": 0.7169811320754716
+ }
+}
