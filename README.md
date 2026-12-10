@@ -8,41 +8,41 @@ Mapa del proyecto original: https://socavones-gdl.carlos-muniz.workers.dev
 
 ## Qué se revisó
 
-| Prueba | Pregunta | Script |
-|---|---|---|
-| Reproducción | ¿Se obtienen los mismos resultados con el código actual? | `temporal.py`, `semillas.py`, `tabla_espacial.py` |
-| Líneas base | ¿El modelo le gana a la sola cercanía al centro o a la densidad de calles? | `pruebas.py`, `policentro.py` |
-| Incertidumbre | ¿Las diferencias entre modelos son significativas? (bootstrap por bloques y DeLong) | `incertidumbre.py` |
-| Peso de cada factor | ¿El orden de los factores depende de cuántas variables tiene cada uno? | `pilares.py` |
-| Sesgo de reporte | ¿El resultado cambia al controlar por la longitud de calles (OpenStreetMap)? | `pruebas.py` |
-| Modelo de elevación | ¿Cambia algo con FABDEM, un DEM sin edificios? | `pruebas.py` |
-| Fuentes de datos | ¿Qué aporta cada fuente (Sentinel-2, DEM, Imeplan) por sí sola? | `fuentes.py` |
-| Anillos | ¿El modelo aporta algo más que la centralidad dentro de anillos de distancia al centro? | `anillos.py`, `anillos_dif.py`, `figura_anillos.py` |
-| Calibración de Sentinel-2 | ¿Los índices espectrales están bien calculados? ¿Ayudan las imágenes de 2025? | `fase2_corregida.py`, `evaluar_corregido.py`, `s2_2025_eval.py` |
-| Literatura | ¿Qué estudios parecidos existen? (búsqueda reproducible en OpenAlex) | `literatura.py` |
-| Auditoría | Muestra de 30 socavones para revisar las etiquetas a mano | `muestra_auditoria.py` |
-| Predicción congelada | Predicciones con fecha verificable para probarlas con socavones futuros | `congelar.py` |
+| Prueba | Pregunta |
+|---|---|
+| Calibración de Sentinel-2 | ¿Los índices espectrales están bien calculados? |
+| Líneas base | ¿El modelo le gana a la sola cercanía al centro? |
+| Incertidumbre | ¿Las diferencias entre modelos son significativas? (bootstrap por bloques y DeLong) |
+| Anillos | ¿El modelo aporta algo más que la centralidad dentro de anillos de distancia al centro? |
+| Fuentes de datos | ¿Qué aporta cada fuente (Sentinel-2, DEM, Imeplan) por sí sola? |
+| Peso de cada factor | ¿El orden de los factores depende de cuántas variables tiene cada uno? |
+| Sesgo de reporte | ¿El resultado cambia al controlar por la densidad de calles (OpenStreetMap)? |
+| Modelo de elevación | ¿Cambia algo con FABDEM, un DEM sin edificios? |
+| Literatura | ¿Qué estudios parecidos existen? (búsqueda reproducible en OpenAlex) |
+| Auditoría | Muestra de 30 socavones para revisar las etiquetas a mano |
+
+Los scripts y el lugar de cada número del artículo están en [`revision_igarss/README.md`](revision_igarss/README.md).
 
 ## Resultados principales
 
-- Se reproducen la validación temporal (AUC 0.871; 75.5 % de los socavones de 2026 en el 20 % de celdas de mayor riesgo) y los pesos de TreeSHAP del modelo original.
-- El uso de suelo es el factor más fuerte en todas las pruebas. La inundación y topografía y la presión del drenaje quedan empatadas.
-- La cercanía al centro es una línea base exigente: en los bloques espaciales ningún modelo la supera, pero al anticipar 2026 el Random Forest sí (p = 0.009), y también dentro de anillos de distancia.
-- Ninguna fuente de datos sola le gana a la cercanía al centro; solo la combinación de las tres.
-- Se encontró un error de calibración en la fase 2 (`src/02`): se restaba un desfase a las bandas infrarrojas de imágenes que ya venían corregidas, y en 2020 entraban escenas repetidas. Al corregirlo, el desempeño y el peso por factor casi no cambian, pero cambia el orden de las variables: importa el nivel de vegetación más que su pérdida reciente.
-- Agregar imágenes de 2025 no mejora la predicción de 2026.
+Todos con la calibración de Sentinel-2 corregida; son los números del artículo.
 
-El detalle de cada prueba, con números e intervalos, está en [`revision_igarss/REVISION.md`](revision_igarss/REVISION.md), y los resultados en `revision_igarss/resultados/`.
+- Se encontró un error de calibración en la fase 2 (`src/02`): se restaba un desfase a las bandas infrarrojas de imágenes que ya venían corregidas, y en 2020 entraban escenas repetidas. Todos los resultados se rehicieron con los índices corregidos.
+- Prueba 2020–2025 → 2026: el Random Forest tiene AUC 0.868 y pone el 75.5 % de los socavones de 2026 en el 20 % de celdas de mayor riesgo, contra 0.831 y 62.3 % de la cercanía al centro (+0.036, IC 95 % 0.006 a 0.081).
+- En los bloques espaciales ningún modelo supera a la cercanía al centro (RF 0.807 contra 0.801).
+- Dentro de anillos de distancia al centro, el RF sigue aportando: AUC 0.793 contra 0.702.
+- Ninguna fuente de datos sola le gana a la cercanía al centro; solo la combinación de las tres.
+- El uso de suelo es el factor más fuerte en todas las pruebas: 64.4 % del TreeSHAP con todos los años y 46.3 % sin las imágenes de 2026. Quitarlo es lo que más baja el AUC de 2026 (0.042, contra 0.015 de inundación y topografía y 0.007 de drenaje, que no es significativo).
 
 ## Predicción congelada
 
-Las predicciones del 2 de diciembre de 2026 están en la versión [`prediccion-congelada-2026-12-02`](https://github.com/ikramzaldivar/SocavonesGDL-revision/releases/tag/prediccion-congelada-2026-12-02), con su huella SHA-256, para compararlas con los socavones que ocurran después de esa fecha.
+Las predicciones del 2 de diciembre de 2026, hechas antes de corregir la calibración, están en [`revision_igarss/corrida_anterior/prediccion_congelada/`](revision_igarss/corrida_anterior/prediccion_congelada/) y en la versión [`prediccion-congelada-2026-12-02`](https://github.com/ikramzaldivar/SocavonesGDL-revision/releases/tag/prediccion-congelada-2026-12-02), con su huella SHA-256, para compararlas con los socavones que ocurran después de esa fecha.
 
 ## Cómo reproducir
 
 1. Instalar dependencias: `pip install -r requirements.txt`
 2. Generar los datos del modelo original siguiendo [PLAN.md](PLAN.md) (fases 1 a 4).
-3. Desde `revision_igarss/`, correr `insumos.py` y después el script de la prueba que se quiera repetir.
+3. Desde `revision_igarss/`, seguir el orden de su README.
 
 Los rasters grandes (`*.tif`) y la descarga de OpenStreetMap no se incluyen; los scripts los regeneran.
 

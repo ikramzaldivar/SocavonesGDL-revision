@@ -7,7 +7,7 @@ Qué hace, en este orden:
 3) Evaluación dentro de anillos de distancia al centro.
 4) Aporte por fuente de datos (Sentinel-2, DEM, Imeplan y sus combinaciones) en la prueba de 2026.
 5) Peso de cada factor: TreeSHAP (todos los años y sin imágenes de 2026), modelos de un solo factor y sin un factor.
-Necesita: s2_corregido/ (de fase2_corregida.py), insumos_celda.parquet (de insumos.py) y fuentes.py (DeLong).
+Necesita: s2_corregido/ (de fase2_corregida.py), insumos_celda.parquet (de insumos.py) y delong.py.
 Produce: celdas_corregidas.parquet y resultados/igarss_numeros.json.
 """
 import importlib.util
@@ -30,9 +30,9 @@ sys.path.insert(0, REPO + "/src")
 spec = importlib.util.spec_from_file_location("tp", REPO + "/src/04_train_predict.py")
 tp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(tp)
-# Copia y ejecuta las funciones de DeLong que están en fuentes.py
-fuente = open(AQUI / "fuentes.py", encoding="utf-8").read()
-exec(fuente[fuente.index("# ---------- DeLong rápido"):fuente.index("g = gpd.read_parquet")])
+# Prueba de DeLong (delong.py, en esta misma carpeta)
+sys.path.insert(0, str(AQUI))
+from delong import delong
 
 g = gpd.read_parquet(REPO + "/data/processed/grid_250m_features.parquet")
 u = g[g.is_urban_domain == 1].copy().reset_index(drop=True).merge(pd.read_parquet(AQUI / "insumos_celda.parquet"), on="cell_id")

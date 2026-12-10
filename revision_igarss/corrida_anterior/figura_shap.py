@@ -19,12 +19,12 @@ import pandas as pd
 
 # Mismos modelos, nombres en español de las variables y factores de la fase 4 (src/04_train_predict.py)
 AQUI = Path(__file__).resolve().parent
-REPO = str(AQUI.parent)
+REPO = str(AQUI.parents[1])
 sys.path.insert(0, REPO + "/src")
 spec = importlib.util.spec_from_file_location("tp", REPO + "/src/04_train_predict.py")
 tp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(tp)
-SALIDA = Path(r"C:\Users\ikram\OneDrive\Escritorio\9no Semestre\Laboratorio de Desarrollo\Entrega_final\resultados")
+SALIDA = Path(__file__).resolve().parents[3] / "Entrega_final" / "resultados"
 
 # LightGBM entrenado con todas las celdas urbanas y las 32 variables, como en la fase 4
 g = gpd.read_parquet(REPO + "/data/processed/grid_250m_features.parquet")

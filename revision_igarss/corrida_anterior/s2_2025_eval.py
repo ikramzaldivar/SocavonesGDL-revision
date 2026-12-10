@@ -23,7 +23,7 @@ from sklearn.metrics import roc_auc_score
 
 # Mismos modelos y funciones de la fase 4 (src/04_train_predict.py), cargados como módulo "tp"
 AQUI = Path(__file__).resolve().parent
-REPO = str(AQUI.parent)
+REPO = str(AQUI.parents[1])
 sys.path.insert(0, REPO + "/src")
 spec = importlib.util.spec_from_file_location("tp", REPO + "/src/04_train_predict.py")
 tp = importlib.util.module_from_spec(spec)
@@ -33,7 +33,7 @@ fuente = open(AQUI / "fuentes.py", encoding="utf-8").read()
 exec(fuente[fuente.index("# ---------- DeLong rápido"):fuente.index("g = gpd.read_parquet")])
 
 g = gpd.read_parquet(REPO + "/data/processed/grid_250m_features.parquet")
-u = g[g.is_urban_domain == 1].copy().reset_index(drop=True).merge(pd.read_parquet(AQUI / "insumos_celda.parquet"), on="cell_id")
+u = g[g.is_urban_domain == 1].copy().reset_index(drop=True).merge(pd.read_parquet(AQUI.parent / "insumos_celda.parquet"), on="cell_id")
 feats = [c for c in g.columns if c not in tp.NON_FEATURE_COLS and c not in tp.EXCLUDED_BIASED_COLS]
 pre = [c for c in feats if "2026" not in c]
 meta = json.load(open(REPO + "/data/processed/rasters/rasters_metadata.json", encoding="utf-8"))
@@ -52,7 +52,7 @@ c0 = np.floor(u.grid_col.values * c / res_m).astype(int)
 c1 = np.minimum(ancho, np.ceil((u.grid_col.values + 1) * c / res_m).astype(int))
 nuevas = []
 for archivo, (nombre, q) in CAPAS.items():
-    with rasterio.open(AQUI / "s2_2025" / f"{archivo}.tif") as src:
+    with rasterio.open(AQUI.parent / "s2_2025" / f"{archivo}.tif") as src:
         # El ráster debe tener exactamente la misma cuadrícula que los de la fase 2
         assert src.shape == (alto, ancho)
         arr = src.read(1).astype("float32")

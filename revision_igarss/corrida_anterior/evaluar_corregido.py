@@ -24,7 +24,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 # Mismos modelos y funciones de la fase 4 (src/04_train_predict.py), cargados como módulo "tp"
 AQUI = Path(__file__).resolve().parent
-REPO = str(AQUI.parent)
+REPO = str(AQUI.parents[1])
 sys.path.insert(0, REPO + "/src")
 spec = importlib.util.spec_from_file_location("tp", REPO + "/src/04_train_predict.py")
 tp = importlib.util.module_from_spec(spec)
@@ -34,12 +34,12 @@ fuente = open(AQUI / "fuentes.py", encoding="utf-8").read()
 exec(fuente[fuente.index("# ---------- DeLong rápido"):fuente.index("g = gpd.read_parquet")])
 
 g = gpd.read_parquet(REPO + "/data/processed/grid_250m_features.parquet")
-u = g[g.is_urban_domain == 1].copy().reset_index(drop=True).merge(pd.read_parquet(AQUI / "insumos_celda.parquet"), on="cell_id")
+u = g[g.is_urban_domain == 1].copy().reset_index(drop=True).merge(pd.read_parquet(AQUI.parent / "insumos_celda.parquet"), on="cell_id")
 feats = [c for c in g.columns if c not in tp.NON_FEATURE_COLS and c not in tp.EXCLUDED_BIASED_COLS]
 meta = json.load(open(REPO + "/data/processed/rasters/rasters_metadata.json", encoding="utf-8"))
 res_m, (alto, ancho) = meta["resolution_m"], meta["shape"]
 # Lee los índices corregidos y calcula los cambios (Δ) contra 2020, para 2026 y para 2025
-D = AQUI / "s2_corregido"
+D = AQUI.parent / "s2_corregido"
 leer = lambda n: rasterio.open(D / f"{n}.tif").read(1).astype("float32")
 R = {n: leer(n) for n in ("ndvi_2020", "ndbi_2020", "ndvi_2025", "ndbi_2025", "mndwi_2025", "ndvi_2026", "ndbi_2026", "mndwi_2026")}
 R["dndvi_26"], R["dndbi_26"] = R["ndvi_2026"] - R["ndvi_2020"], R["ndbi_2026"] - R["ndbi_2020"]

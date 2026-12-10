@@ -25,14 +25,14 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 
 # Mismos modelos y funciones de la fase 4 (src/04_train_predict.py), cargados como módulo "tp"
 AQUI = Path(__file__).resolve().parent
-REPO = str(AQUI.parent)
+REPO = str(AQUI.parents[1])
 sys.path.insert(0, REPO + "/src")
 spec = importlib.util.spec_from_file_location("tp", REPO + "/src/04_train_predict.py")
 tp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(tp)
 
 g = gpd.read_parquet(REPO + "/data/processed/grid_250m_features.parquet")
-u = g[g.is_urban_domain == 1].copy().reset_index(drop=True).merge(pd.read_parquet(AQUI / "insumos_celda.parquet"), on="cell_id")
+u = g[g.is_urban_domain == 1].copy().reset_index(drop=True).merge(pd.read_parquet(AQUI.parent / "insumos_celda.parquet"), on="cell_id")
 feats = [c for c in g.columns if c not in tp.NON_FEATURE_COLS and c not in tp.EXCLUDED_BIASED_COLS]
 # Las 24 variables que no dependen de imágenes de 2026
 pre = [c for c in feats if "2026" not in c]
@@ -52,7 +52,7 @@ c0 = np.floor(u.grid_col.values * 250 / res_m).astype(int)
 c1 = np.minimum(ancho, np.ceil((u.grid_col.values + 1) * 250 / res_m).astype(int))
 v = u.copy()
 for col, capa in (("ndvi_2020_mean", "ndvi_2020"), ("ndbi_2020_mean", "ndbi_2020")):
-    arr = rasterio.open(AQUI / "s2_corregido" / f"{capa}.tif").read(1).astype("float32")
+    arr = rasterio.open(AQUI.parent / "s2_corregido" / f"{capa}.tif").read(1).astype("float32")
     med = np.full(len(u), np.nan, "float32")
     for i in range(len(u)):
         w = arr[r0[i]:r1[i], c0[i]:c1[i]]

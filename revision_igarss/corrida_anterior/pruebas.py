@@ -26,7 +26,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 # Carga src/04_train_predict.py como módulo "tp" para usar exactamente los mismos modelos y funciones que Carlos
 # (se carga así porque el nombre del archivo empieza con un número y no se puede importar de forma normal)
-REPO = str(Path(__file__).resolve().parents[1])
+REPO = str(Path(__file__).resolve().parents[2])
 sys.path.insert(0, REPO + "/src")
 spec = importlib.util.spec_from_file_location("tp", REPO + "/src/04_train_predict.py")
 tp = importlib.util.module_from_spec(spec)
@@ -35,7 +35,7 @@ spec.loader.exec_module(tp)
 # Celdas urbanas con sus 32 variables originales, más las columnas nuevas de insumos.py
 g = gpd.read_parquet(REPO + "/data/processed/grid_250m_features.parquet")
 u = g[g.is_urban_domain == 1].copy().reset_index(drop=True)
-u = u.merge(pd.read_parquet("insumos_celda.parquet"), on="cell_id")
+u = u.merge(pd.read_parquet("../insumos_celda.parquet"), on="cell_id")
 # Las 32 variables del modelo: todas las columnas menos identificadores, etiquetas y las que la fase 4 excluye
 feats = [c for c in g.columns if c not in tp.NON_FEATURE_COLS and c not in tp.EXCLUDED_BIASED_COLS]
 assert len(feats) == 32

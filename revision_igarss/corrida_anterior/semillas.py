@@ -12,7 +12,7 @@ from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import StratifiedGroupKFold
 
 # Mismos modelos y funciones de la fase 4 (src/04_train_predict.py), cargados como módulo "tp"
-REPO = str(Path(__file__).resolve().parents[1])
+REPO = str(Path(__file__).resolve().parents[2])
 sys.path.insert(0, REPO + "/src")
 spec = importlib.util.spec_from_file_location("tp", REPO + "/src/04_train_predict.py")
 tp = importlib.util.module_from_spec(spec)
@@ -22,7 +22,7 @@ print("sklearn", sklearn.__version__)
 
 # Celdas urbanas con las 32 variables y las columnas de insumos.py
 g = gpd.read_parquet(REPO + "/data/processed/grid_250m_features.parquet")
-u = g[g.is_urban_domain == 1].copy().reset_index(drop=True).merge(pd.read_parquet("insumos_celda.parquet"), on="cell_id")
+u = g[g.is_urban_domain == 1].copy().reset_index(drop=True).merge(pd.read_parquet("../insumos_celda.parquet"), on="cell_id")
 feats = [c for c in g.columns if c not in tp.NON_FEATURE_COLS and c not in tp.EXCLUDED_BIASED_COLS]
 CALLES = ["calles_km", "vias_principales_km", "dist_via_principal_m"]
 # y = 1 si la celda tuvo socavón; grp = bloque de 4 km al que pertenece la celda

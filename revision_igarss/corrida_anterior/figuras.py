@@ -21,7 +21,7 @@ from rasterio.enums import Resampling
 from rasterio.transform import from_bounds
 from rasterio.vrt import WarpedVRT
 
-REPO = str(Path(__file__).resolve().parents[1])
+REPO = str(Path(__file__).resolve().parents[2])
 OUT = str(Path(__file__).resolve().parent / "resultados")
 
 # Letra y grosores pensados para una columna del formato IEEE

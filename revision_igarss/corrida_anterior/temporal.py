@@ -12,7 +12,7 @@ import geopandas as gpd
 import numpy as np
 
 # Mismos modelos y funciones de la fase 4 (src/04_train_predict.py), cargados como módulo "tp"
-REPO = str(Path(__file__).resolve().parents[1])
+REPO = str(Path(__file__).resolve().parents[2])
 sys.path.insert(0, REPO + "/src")
 spec = importlib.util.spec_from_file_location("tp", REPO + "/src/04_train_predict.py")
 tp = importlib.util.module_from_spec(spec)

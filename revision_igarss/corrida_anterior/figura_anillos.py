@@ -20,7 +20,7 @@ modelo = [100 * r[a]["RF completo (32)"]["top20_26"] for a in anillos]
 centro = [100 * r[a]["Cercanía al centro"]["top20_26"] for a in anillos]
 n = [r[a]["pos26"] for a in anillos]
 plt.rcParams.update({"font.family": "Times New Roman", "font.size": 9})
-OUT = Path(__file__).resolve().parents[2] / "Entrega_final" / "resultados"
+OUT = Path(__file__).resolve().parents[3] / "Entrega_final" / "resultados"
 # Textos en los dos idiomas: eje y, leyendas y la palabra "celdas"
 TXT = {"es": ("Socavones de 2026 encontrados (%)", "Modelo", "Cercanía al centro", "Azar (20 %)", "celdas"),
        "en": ("2026 sinkholes captured (%)", "Model", "Distance to centre", "Random (20%)", "cells")}
