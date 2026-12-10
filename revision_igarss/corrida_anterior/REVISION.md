@@ -257,7 +257,7 @@ Script: `policentro.py`. Usa la distancia al centro histórico más cercano: Gua
 
 **La corrección** (`fase2_corregida.py`) usa offset 0 en todas las bandas y una escena por fecha. Con ella, el NDVI medio queda en 0.42 (2020), 0.43 (2025) y 0.49 (2026), contra 0.34 y 0.32 en la versión original.
 
-**Qué tanto cambian las variables** (correlación por celda entre la versión de Carlos y la corregida):
+**Qué tanto cambian las variables** (correlación por celda entre la versión original y la corregida):
 
 - NDVI y NDBI: r de 0.98 a 0.99. El orden entre celdas casi no cambia.
 - ΔNDVI y ΔNDBI: r de 0.88 a 0.96.
@@ -287,7 +287,7 @@ El top 9 corregido queda así: NDVI 2026, NDVI 2020, **presión del drenaje (sub
 ### Respuesta a una revisión externa (2 de diciembre; `shap_temporal.py`)
 
 - **TreeSHAP sin fuga temporal.** LightGBM entrenado solo con socavones de 2020–2025 y sin las 8 variables de 2026:
-  uso de suelo 52.9 %, inundación y topografía 30.8 %, drenaje 16.3 % (con las variables de Carlos); con Sentinel-2
+  uso de suelo 52.9 %, inundación y topografía 30.8 %, drenaje 16.3 % (con las variables originales); con Sentinel-2
   corregido, 46.3 / 41.9 / 11.8. Top 3 en ambos: NDBI 2020, presión del drenaje y TPI p10. El uso de suelo sigue primero,
   pero el 62.8 % depende en parte de las imágenes de 2026.
 - **PR-AUC 2026** (prevalencia 0.39 %): RF 0.041 [0.012, 0.091] contra centro 0.020 [0.011, 0.032]; diferencia con IC
