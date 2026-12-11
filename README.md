@@ -1,6 +1,6 @@
 # SocavonesGDL: revisión del modelo
 
-Este repositorio es una **copia de revisión** de [SocavonesGDL](https://github.com/CarlosMuLa/SocavonesGDL), el modelo de susceptibilidad a socavones en la Zona Metropolitana de Guadalajara (2020–2026). No reemplaza al repositorio original: su objetivo es **poner a prueba y reforzar el modelo existente**, como lo haría un revisor, antes de escribir el artículo para IGARSS 2027.
+Este repositorio es una **copia de revisión** de [SocavonesGDL](https://github.com/CarlosMuLa/SocavonesGDL), el modelo de susceptibilidad a socavones en la Zona Metropolitana de Guadalajara (2020–2026). No reemplaza al repositorio original: su objetivo es **poner a prueba y reforzar el modelo existente**, como lo haría un revisor.
 
 El código del modelo (`src/`, `data/`, `web/`, `ZocavonesApp/`, `infra/`) es el del repositorio original y no se modificó. Todo lo nuevo está en la carpeta `revision_igarss/`, y usa el mismo código de entrenamiento (`src/04_train_predict.py`), los mismos modelos y los mismos bloques espaciales de 4 km.
 
@@ -21,11 +21,11 @@ Mapa del proyecto original: https://socavones-gdl.carlos-muniz.workers.dev
 | Literatura | ¿Qué estudios parecidos existen? (búsqueda reproducible en OpenAlex) |
 | Auditoría | Muestra de 30 socavones para revisar las etiquetas a mano |
 
-Los scripts y el lugar de cada número del artículo están en [`revision_igarss/README.md`](revision_igarss/README.md).
+Los scripts y el detalle de cada resultado están en [`revision_igarss/README.md`](revision_igarss/README.md).
 
 ## Resultados principales
 
-Todos con la calibración de Sentinel-2 corregida; son los números del artículo.
+Todos con la calibración de Sentinel-2 corregida.
 
 - Se encontró un error de calibración en la fase 2 (`src/02`): se restaba un desfase a las bandas infrarrojas de imágenes que ya venían corregidas, y en 2020 entraban escenas repetidas. Todos los resultados se rehicieron con los índices corregidos.
 - Prueba 2020–2025 → 2026: el Random Forest tiene AUC 0.868 y pone el 75.5 % de los socavones de 2026 en el 20 % de celdas de mayor riesgo, contra 0.831 y 62.3 % de la cercanía al centro (+0.036, IC 95 % 0.006 a 0.081).
