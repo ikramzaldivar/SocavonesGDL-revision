@@ -1,6 +1,6 @@
 # SocavonesGDL: revisión del modelo
 
-Este repositorio es una **copia de revisión** de [SocavonesGDL](https://github.com/CarlosMuLa/SocavonesGDL), el modelo de susceptibilidad a socavones en la Zona Metropolitana de Guadalajara (2020–2026) del Equipo 7. No reemplaza al repositorio original: su objetivo es **poner a prueba y reforzar el modelo existente**, como lo haría un revisor, antes de escribir el artículo para IGARSS 2027.
+Este repositorio es una **copia de revisión** de [SocavonesGDL](https://github.com/CarlosMuLa/SocavonesGDL), el modelo de susceptibilidad a socavones en la Zona Metropolitana de Guadalajara (2020–2026). No reemplaza al repositorio original: su objetivo es **poner a prueba y reforzar el modelo existente**, como lo haría un revisor, antes de escribir el artículo para IGARSS 2027.
 
 El código del modelo (`src/`, `data/`, `web/`, `ZocavonesApp/`, `infra/`) es el del repositorio original y no se modificó. Todo lo nuevo está en la carpeta `revision_igarss/`, y usa el mismo código de entrenamiento (`src/04_train_predict.py`), los mismos modelos y los mismos bloques espaciales de 4 km.
 
@@ -45,7 +45,3 @@ Las predicciones del 2 de diciembre de 2026, hechas antes de corregir la calibra
 3. Desde `revision_igarss/`, seguir el orden de su README.
 
 Los rasters grandes (`*.tif`) y la descarga de OpenStreetMap no se incluyen; los scripts los regeneran.
-
-## Equipo
-
-Equipo 7, Laboratorio de Desarrollo, ITESO: Luisa Ikram Zaldívar Procel y Carlos Muñiz Lara.
